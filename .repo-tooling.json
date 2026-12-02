@@ -1,0 +1,42 @@
+{
+  "$schema": "https://rtorcato.github.io/repo-tooling/schemas/lockfile.json",
+  "version": 4,
+  "record": {
+    "config": {
+      "projectName": "sound-ai",
+      "language": "js",
+      "projectType": "library",
+      "typescript": {
+        "enabled": false
+      },
+      "linting": {
+        "tool": "biome",
+        "eslintConfig": "base"
+      },
+      "formatting": {
+        "tool": "biome"
+      },
+      "testing": {
+        "framework": "none",
+        "environment": "node"
+      },
+      "gitHooks": false,
+      "commitLint": false,
+      "semanticRelease": false,
+      "securityAutomation": false,
+      "bundler": "none"
+    },
+    "writtenBy": "@rtorcato/repo-tooling@6.4.0",
+    "writtenAt": "2026-11-30T21:00:00.000Z"
+  },
+  "rules": {
+    "mcp": {
+      "recommended": []
+    },
+    "exceptions": {},
+    "dependabot": {
+      "onPr": "label",
+      "label": "ai-review"
+    }
+  }
+}
