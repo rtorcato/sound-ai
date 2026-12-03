@@ -31,10 +31,23 @@ jobs:
       - run: pnpm doctor:repo
         continue-on-error: true
 
+  # The docs site must build; deploys happen in docs.yml, not here.
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @rtorcato/sound-ai-docs build
+
   # Single gate for branch protection: fails unless every job above passed.
   ci:
     if: always()
-    needs: [lint]
+    needs: [lint, docs]
     runs-on: ubuntu-latest
     steps:
-      - run: test "${{ needs.lint.result }}" = "success"
+      - run: test "${{ needs.lint.result }}" = "success" && test "${{ needs.docs.result }}" = "success"

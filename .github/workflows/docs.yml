@@ -1,0 +1,30 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/docs/**'
+      # The social card comes from brand/.
+      - 'brand/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # https://docs.torcato.dev/sound-ai/
+  cloudflare:
+    permissions:
+      contents: read
+    uses: rtorcato/repo-tooling/.github/workflows/docs-deploy-cloudflare.yml@fa901ca1beed8e3f7edb90c9393323e31a65c8db # 6.4.0
+    with:
+      build-filter: '@rtorcato/sound-ai-docs'
+      worker-name: sound-ai-docs
+      base-path: /sound-ai/
+      route: docs.torcato.dev/sound-ai/*
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
