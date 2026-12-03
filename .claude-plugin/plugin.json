@@ -1,0 +1,21 @@
+{
+  "name": "sound-ai",
+  "version": "0.0.0",
+  "description": "Transcribe audio and video, turn text into speech, clean up audio and build UI sounds, all local-first. Skills: transcribe, voice, audio-cleanup, ui-sounds.",
+  "author": {
+    "name": "Richard Torcato",
+    "url": "https://github.com/rtorcato"
+  },
+  "homepage": "https://docs.torcato.dev/sound-ai/",
+  "repository": "https://github.com/rtorcato/sound-ai",
+  "license": "MIT",
+  "keywords": [
+    "audio",
+    "transcription",
+    "text-to-speech",
+    "claude-code",
+    "claude-code-plugin",
+    "claude-skills",
+    "agent-skills"
+  ]
+}

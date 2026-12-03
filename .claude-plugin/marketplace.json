@@ -1,0 +1,15 @@
+{
+  "name": "sound-ai",
+  "owner": {
+    "name": "Richard Torcato",
+    "url": "https://github.com/rtorcato"
+  },
+  "description": "Agent skills for audio work: transcribe, voice, audio cleanup and UI sounds.",
+  "plugins": [
+    {
+      "name": "sound-ai",
+      "source": "./",
+      "description": "Transcribe audio and video, turn text into speech, clean up audio and build UI sounds, all local-first. Skills: transcribe, voice, audio-cleanup, ui-sounds."
+    }
+  ]
+}
