@@ -70,11 +70,12 @@
 }
 
 /* Sidebar section and group labels. Not links. */
-.theme-doc-sidebar-container .menu {
+.theme-doc-sidebar-container > div:first-child {
 	overflow-x: hidden;
 }
 .jt-nav-label {
 	display: block;
+	box-sizing: border-box;
 	font-variant-caps: all-small-caps;
 	letter-spacing: 0.08em;
 	color: var(--jt-muted);
@@ -83,7 +84,7 @@
 }
 .jt-nav-label--section {
 	margin-top: 0.75rem;
-	padding: 0.75rem var(--ifm-menu-link-padding-horizontal) 0.25rem;
+	padding: 0.75rem 0 0.25rem;
 	border-top: 1px solid var(--jt-border);
 }
 .menu__list > .menu__list-item:first-child > .jt-nav-label--section,
@@ -92,7 +93,7 @@
 	border-top: 0;
 }
 .jt-nav-label--group {
-	padding: 0.5rem var(--ifm-menu-link-padding-horizontal) 0.125rem;
+	padding: 0.5rem 0 0.125rem;
 	font-size: 0.8rem;
 	font-weight: 500;
 }
