@@ -5,3 +5,23 @@ node_modules/
 # Docusaurus
 apps/docs/.docusaurus/
 apps/docs/build/
+
+# Generated audio and model weights (never commit)
+output/
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.onnx
+*.gguf
+*.safetensors
+*.bin
+*.pt
+!tests/fixtures/
+!tests/fixtures/**
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
