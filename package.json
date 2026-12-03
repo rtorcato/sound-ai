@@ -1,15 +1,35 @@
 {
-  "name": "sound-ai",
+  "name": "@rtorcato/sound-ai",
   "version": "0.0.0",
-  "private": true,
   "description": "Agent skills for audio and sound work.",
   "type": "module",
+  "files": [
+    "skills/*/*.md",
+    "skills/*/scripts/**",
+    "!**/__pycache__",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "packageManager": "pnpm@12.25.1",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rtorcato/sound-ai.git"
   },
+  "homepage": "https://docs.torcato.dev/sound-ai/",
+  "bugs": {
+    "url": "https://github.com/rtorcato/sound-ai/issues"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "audio",
+    "transcription",
+    "text-to-speech"
+  ],
   "scripts": {
     "check": "biome check .",
     "check:fix": "biome check --fix .",
@@ -17,10 +37,12 @@
     "format": "biome format .",
     "doctor:repo": "repo-tooling doctor --offline",
     "check:skills": "node scripts/check-skills.mjs",
-    "test:py": "python3 -m pytest tests"
+    "test:py": "python3 -m pytest tests",
+    "changeset": "changeset"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.7",
+    "@changesets/cli": "^3.1.0",
     "@rtorcato/repo-ai": "^3.11.0",
     "@rtorcato/repo-tooling": "^6.0.0"
   },

@@ -47,6 +47,14 @@ npx skills add https://github.com/rtorcato/sound-ai
 
 Add `--skill <name>` to install one skill, for example `--skill audio-cleanup`. Model downloads happen on first use.
 
+From npm, to pin a version or vendor the skills into a project:
+
+```sh
+npm install --save-dev @rtorcato/sound-ai
+```
+
+The skills land in `node_modules/@rtorcato/sound-ai/skills/`, one folder per skill with its `SKILL.md` and `scripts/`.
+
 ## Guides
 
 - [Clean up a podcast episode](https://docs.torcato.dev/sound-ai/docs/guides/podcast-episode)

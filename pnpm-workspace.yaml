@@ -1,4 +1,6 @@
 packages:
+  # The root is the published package; listed so Changesets sees it.
+  - '.'
   - 'apps/*'
 
 minimumReleaseAgeExclude:
