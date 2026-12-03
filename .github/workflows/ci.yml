@@ -60,7 +60,7 @@ jobs:
   # Single gate for branch protection: fails unless every job above passed.
   ci:
     if: always()
-    needs: [lint, docs]
+    needs: [lint, test, docs]
     runs-on: ubuntu-latest
     steps:
       - run: test "${{ needs.lint.result }}" = "success" && test "${{ needs.test.result }}" = "success" && test "${{ needs.docs.result }}" = "success"
