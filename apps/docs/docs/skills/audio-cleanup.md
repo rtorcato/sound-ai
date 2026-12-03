@@ -7,11 +7,7 @@ title: audio-cleanup
 
 Turns a rough recording into one that is ready to publish: noise and dead air out, and the loudness target your platform expects. Mostly ffmpeg, so it is fast.
 
-**Stage:** v1, planned. **Runs on:** ffmpeg, DeepFilterNet (macOS) or RNNoise via `arnndn` (CPU).
-
-:::caution Planned
-No sound-ai skill has shipped yet. This page describes the planned behaviour, taken from the [scope spike](https://github.com/rtorcato/sound-ai/issues/6). Nothing here has been run or benchmarked.
-:::
+**Stage:** v1. **Runs on:** ffmpeg and RNNoise via `arnndn` (CPU). DeepFilterNet via mlx-audio is an opt-in on the M4.
 
 ## Install
 
@@ -45,6 +41,20 @@ Your original is never overwritten. Output goes next to it with a report of ever
 | Web and video | -14 LUFS | -1 dBTP |
 
 See [Loudness targets](../loudness-targets.md).
+
+## Run it yourself
+
+`scripts/clean.py` needs Python 3 and ffmpeg, nothing else.
+
+```sh
+python3 skills/audio-cleanup/scripts/clean.py measure in.wav
+python3 skills/audio-cleanup/scripts/clean.py loudness in.wav --out out.wav --preset podcast
+python3 skills/audio-cleanup/scripts/clean.py denoise in.wav --out dn.wav
+python3 skills/audio-cleanup/scripts/clean.py trim in.wav --out trimmed.wav --min-silence 1.5
+python3 skills/audio-cleanup/scripts/clean.py convert in.wav --out out.mp3 --rate 44100
+```
+
+`denoise` downloads the RNNoise model `bd.rnnn` once to `~/.cache/sound-ai/`. The URL is pinned to a commit and the file is checked against a SHA-256 before use. The model repository's README states the model files are not creative work and not subject to copyright. The model is never committed.
 
 ## Options
 
