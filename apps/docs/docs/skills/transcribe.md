@@ -5,13 +5,9 @@ title: transcribe
 
 # transcribe
 
-Audio or video to text, with timestamps. Writes plain text, SRT, VTT and word-timed JSON.
+Audio or video to text, with timestamps. Writes plain text, Markdown, SRT, VTT and segment-timed JSON.
 
-**Stage:** v1, planned. **Runs on:** whisper.cpp with large-v3-turbo on a Mac, faster-whisper (int8) on CPU.
-
-:::caution Planned
-No sound-ai skill has shipped yet. This page describes the planned behaviour, taken from the [scope spike](https://github.com/rtorcato/sound-ai/issues/6). Nothing here has been run or benchmarked.
-:::
+**Stage:** v1. **Runs on:** whisper.cpp with large-v3-turbo on a Mac, faster-whisper (int8) on CPU.
 
 ## Install
 
@@ -24,6 +20,15 @@ npx skills add rtorcato/sound-ai --skill transcribe
 ```text
 Transcribe voice-note.m4a to Markdown with timestamps.
 ```
+
+## Run it yourself
+
+```sh
+python3 skills/transcribe/scripts/transcribe.py talk.m4a
+python3 skills/transcribe/scripts/transcribe.py clip.mp4 --out-dir out --formats srt,json --language en
+```
+
+The engine is picked by platform: whisper.cpp on Apple silicon, faster-whisper elsewhere. Override with `--engine`. Model paths, licences and fetch commands are in `skills/transcribe/MODELS.md`. The script never downloads a whisper.cpp model for you.
 
 ## Outputs
 

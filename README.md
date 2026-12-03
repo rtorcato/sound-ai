@@ -21,7 +21,7 @@ Sibling repos: [design-ai](https://github.com/rtorcato/design-ai), [video-ai](ht
 
 | Skill | What it does | Default engine | Stage |
 |---|---|---|---|
-| [`transcribe`](https://docs.torcato.dev/sound-ai/docs/skills/transcribe) | Audio or video to text, SRT, VTT and word-timed JSON | whisper.cpp (Mac), faster-whisper (CPU) | v1, planned |
+| [`transcribe`](https://docs.torcato.dev/sound-ai/docs/skills/transcribe) | Audio or video to text, SRT, VTT and segment-timed JSON | whisper.cpp (Mac), faster-whisper (CPU) | v1 |
 | [`voice`](https://docs.torcato.dev/sound-ai/docs/skills/voice) | Text or a script file to speech | Kokoro-82M, macOS `say` | v1, planned |
 | [`audio-cleanup`](https://docs.torcato.dev/sound-ai/docs/skills/audio-cleanup) | Denoise, loudness, trim silence, convert, measure | ffmpeg, RNNoise | v1 |
 | [`ui-sounds`](https://docs.torcato.dev/sound-ai/docs/skills/ui-sounds) | Interface sounds built from tones, no model | procedural | next, planned |
