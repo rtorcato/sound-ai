@@ -10,5 +10,6 @@
   "staleMinutes": 45,
   "busyMinutes": 10,
   "idleMinutes": 30,
-  "ciWorkflow": "ci.yml"
+  "ciWorkflow": "ci.yml",
+  "checkCommand": "pnpm check && pnpm check:skills && pnpm test:py"
 }
