@@ -28,6 +28,7 @@ RNNOISE_URL = (
     "beguiling-drafter-2018-08-30/bd.rnnn"
 )
 RNNOISE_SHA256 = "ae3f7411e1e6a884f839a4a145c394408398f09854dbc1216ee02faafc98a17b"
+DOWNLOAD_TIMEOUT_S = 30
 
 
 class CleanError(Exception):
@@ -48,6 +49,11 @@ def run(cmd: list[str]) -> subprocess.CompletedProcess:
     return proc
 
 
+def safe(path: str) -> str:
+    """Stop ffmpeg/ffprobe reading a path that starts with '-' as an option."""
+    return f"./{path}" if path.startswith("-") else path
+
+
 def check_paths(src: str, out: str) -> None:
     if not Path(src).is_file():
         raise CleanError(f"input not found: {src}")
@@ -57,11 +63,11 @@ def check_paths(src: str, out: str) -> None:
 
 def ffmpeg(src: str, out: str, af: str | None = None, extra: list[str] | None = None) -> None:
     check_paths(src, out)
-    cmd = [need("ffmpeg"), "-y", "-hide_banner", "-loglevel", "error", "-i", src]
+    cmd = [need("ffmpeg"), "-y", "-hide_banner", "-loglevel", "error", "-i", safe(src)]
     if af:
         cmd += ["-af", af]
     cmd += extra or []
-    cmd.append(out)
+    cmd.append(safe(out))
     run(cmd)
 
 
@@ -69,7 +75,7 @@ def probe(src: str) -> dict:
     out = run(
         [need("ffprobe"), "-v", "error", "-select_streams", "a:0",
          "-show_entries", "stream=sample_rate,channels:format=duration",
-         "-of", "json", src]
+         "-of", "json", safe(src)]
     ).stdout
     data = json.loads(out)
     stream = data["streams"][0]
@@ -82,7 +88,7 @@ def probe(src: str) -> dict:
 
 def loudnorm_stats(src: str, i: float, tp: float, lra: float) -> dict:
     proc = run(
-        [need("ffmpeg"), "-hide_banner", "-nostats", "-i", src, "-af",
+        [need("ffmpeg"), "-hide_banner", "-nostats", "-i", safe(src), "-af",
          f"loudnorm=I={i}:TP={tp}:LRA={lra}:print_format=json", "-f", "null", "-"]
     )
     m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", proc.stderr, re.S)
@@ -135,10 +141,13 @@ def fetch_rnnoise(cache: Path, url: str = RNNOISE_URL, expected: str = RNNOISE_S
     tmp = cache.with_name(cache.name + f".{os.getpid()}.tmp")
     try:
         print(f"fetching RNNoise model to {cache}", file=sys.stderr)
-        urllib.request.urlretrieve(url, tmp)
+        with urllib.request.urlopen(url, timeout=DOWNLOAD_TIMEOUT_S) as resp, open(tmp, "wb") as f:
+            shutil.copyfileobj(resp, f)
         if sha256(tmp) != expected:
             raise CleanError("RNNoise model download failed its SHA-256 check; not using it")
         os.replace(tmp, cache)
+    except OSError as e:  # URLError and timeouts are OSError subclasses
+        raise CleanError(f"RNNoise model download failed: {e}") from e
     finally:
         tmp.unlink(missing_ok=True)
 
