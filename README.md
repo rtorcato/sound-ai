@@ -30,13 +30,22 @@ Music, sound effects and stem separation are later. Most good weights for them a
 
 ## Install
 
-Needs [ffmpeg](https://ffmpeg.org/) and Python 3. Once skills ship:
+Needs [ffmpeg](https://ffmpeg.org/) and Python 3.
+
+As a Claude Code plugin:
 
 ```sh
-npx skills add rtorcato/sound-ai
+/plugin marketplace add rtorcato/sound-ai
+/plugin install sound-ai@sound-ai
 ```
 
-Or install one skill with `--skill <name>`, for example `--skill audio-cleanup`. Model downloads happen on first use.
+With the skills CLI, for Claude and other agents that read `SKILL.md`:
+
+```sh
+npx skills add https://github.com/rtorcato/sound-ai
+```
+
+Add `--skill <name>` to install one skill, for example `--skill audio-cleanup`. Model downloads happen on first use.
 
 ## Guides
 
