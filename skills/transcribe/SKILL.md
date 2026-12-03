@@ -22,7 +22,7 @@ Writes `<name>.txt`, `.md` (title, date, duration, text), `.srt`, `.vtt` and `.j
 | `faster-whisper` | Default elsewhere | `pip install faster-whisper`; int8, model `small` by default (`--model distil-large-v3.5` for more accuracy) |
 | `parakeet` | Only with `--engine parakeet` | `pip install parakeet-mlx` |
 
-`MODELS.md` has the fetch commands and licences. The script never downloads a whisper.cpp model itself; if it is missing it says so and points at `MODELS.md`.
+`MODELS.md` has the fetch commands (pinned and hash-checked for whisper.cpp), licences, and a note that faster-whisper and Parakeet fetch unpinned weights. The script never downloads a whisper.cpp model itself; if it is missing it says so and points at `MODELS.md`.
 
 ## JSON shape
 
