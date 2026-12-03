@@ -7,6 +7,7 @@ The input file is never overwritten. Every subcommand writes to --out.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -19,10 +20,14 @@ from pathlib import Path
 PRESETS = {"web": -14.0, "podcast": -16.0}
 TRUE_PEAK = -1.0
 LRA = 11.0
+# Pinned to a commit and checked against a hard-coded hash. Licence: the repository README
+# (same commit) says the model files are not creative work and not subject to copyright.
+RNNOISE_COMMIT = "3eee541a283fd3b8f81b85b1748e3b9ccbefa04d"
 RNNOISE_URL = (
-    "https://raw.githubusercontent.com/GregorR/rnnoise-models/master/"
+    f"https://raw.githubusercontent.com/GregorR/rnnoise-models/{RNNOISE_COMMIT}/"
     "beguiling-drafter-2018-08-30/bd.rnnn"
 )
+RNNOISE_SHA256 = "ae3f7411e1e6a884f839a4a145c394408398f09854dbc1216ee02faafc98a17b"
 
 
 class CleanError(Exception):
@@ -116,16 +121,38 @@ def loudness(src: str, out: str, target: float, tp: float = TRUE_PEAK, lra: floa
     return {"target_lufs": target, "before": float(s["input_i"]), "after": measure(out)["integrated_lufs"]}
 
 
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def fetch_rnnoise(cache: Path, url: str = RNNOISE_URL, expected: str = RNNOISE_SHA256) -> None:
+    """Download to a temp file, verify the hash, then atomically move into place."""
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    tmp = cache.with_name(cache.name + f".{os.getpid()}.tmp")
+    try:
+        print(f"fetching RNNoise model to {cache}", file=sys.stderr)
+        urllib.request.urlretrieve(url, tmp)
+        if sha256(tmp) != expected:
+            raise CleanError("RNNoise model download failed its SHA-256 check; not using it")
+        os.replace(tmp, cache)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def rnnoise_model(path: str | None) -> str:
     if path:
         if not Path(path).is_file():
             raise CleanError(f"model not found: {path}")
         return path
     cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "sound-ai" / "bd.rnnn"
+    if cache.is_file() and sha256(cache) != RNNOISE_SHA256:
+        cache.unlink()  # corrupt or truncated earlier download
     if not cache.is_file():
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        print(f"fetching RNNoise model to {cache}", file=sys.stderr)
-        urllib.request.urlretrieve(RNNOISE_URL, cache)
+        fetch_rnnoise(cache)
     return str(cache)
 
 

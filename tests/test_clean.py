@@ -84,3 +84,30 @@ def test_denoise_needs_model_file(sine_wav, tmp_path):
     p = cli("denoise", sine_wav, "--out", tmp_path / "d.wav", "--model", tmp_path / "missing.rnnn")
     assert p.returncode == 1
     assert "model not found" in p.stderr
+
+
+def test_fetch_rejects_bad_hash_and_leaves_no_file(tmp_path):
+    src = tmp_path / "src.rnnn"
+    src.write_bytes(b"truncated")
+    cache = tmp_path / "cache" / "bd.rnnn"
+    with pytest.raises(clean.CleanError, match="SHA-256"):
+        clean.fetch_rnnoise(cache, src.as_uri(), clean.RNNOISE_SHA256)
+    assert not cache.exists()
+    assert not list(cache.parent.glob("*.tmp"))
+
+
+def test_fetch_accepts_matching_hash(tmp_path):
+    src = tmp_path / "src.rnnn"
+    src.write_bytes(b"model")
+    cache = tmp_path / "cache" / "bd.rnnn"
+    clean.fetch_rnnoise(cache, src.as_uri(), clean.sha256(src))
+    assert cache.read_bytes() == b"model"
+
+
+def test_corrupt_cache_is_replaced(tmp_path, monkeypatch):
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
+    bad = tmp_path / "sound-ai" / "bd.rnnn"
+    bad.parent.mkdir()
+    bad.write_bytes(b"truncated")
+    monkeypatch.setattr(clean, "fetch_rnnoise", lambda c: c.write_bytes(b"fresh"))
+    assert Path(clean.rnnoise_model(None)).read_bytes() == b"fresh"

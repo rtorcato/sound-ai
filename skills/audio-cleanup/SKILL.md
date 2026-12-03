@@ -41,7 +41,7 @@ python3 $S convert 3-loud.wav --out final.mp3 --rate 44100
 ## Rules
 
 - "Keep the pauses" means skip `trim`. "Just measure" means `measure` only. "Light touch" means denoise and loudness only
-- Denoise fetches the RNNoise model (BSD-3) once to `~/.cache/sound-ai/` on first use. Never commit it
+- Denoise fetches the RNNoise model `bd.rnnn` once to `~/.cache/sound-ai/` on first use, pinned to a commit and checked against a SHA-256. The model repo's README says the model files are not creative work and not subject to copyright. Never commit it
 - Optional on the M4: DeepFilterNet via mlx-audio. It is opt-in, so only use it when the user asks, and say it needs a model download
 - Report every step with its settings, and the before and after LUFS and true peak
 - Everything is local. Audio never leaves the machine

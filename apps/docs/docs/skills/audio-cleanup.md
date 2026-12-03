@@ -54,7 +54,7 @@ python3 skills/audio-cleanup/scripts/clean.py trim in.wav --out trimmed.wav --mi
 python3 skills/audio-cleanup/scripts/clean.py convert in.wav --out out.mp3 --rate 44100
 ```
 
-`denoise` downloads the RNNoise model once to `~/.cache/sound-ai/`. The model is never committed.
+`denoise` downloads the RNNoise model `bd.rnnn` once to `~/.cache/sound-ai/`. The URL is pinned to a commit and the file is checked against a SHA-256 before use. The model repository's README states the model files are not creative work and not subject to copyright. The model is never committed.
 
 ## Options
 
