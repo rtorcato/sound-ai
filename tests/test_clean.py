@@ -111,3 +111,23 @@ def test_corrupt_cache_is_replaced(tmp_path, monkeypatch):
     bad.write_bytes(b"truncated")
     monkeypatch.setattr(clean, "fetch_rnnoise", lambda c: c.write_bytes(b"fresh"))
     assert Path(clean.rnnoise_model(None)).read_bytes() == b"fresh"
+
+
+def test_dash_prefixed_paths_are_not_options(sine_wav, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    p = cli("convert", sine_wav, "--out=-out.wav", "--rate", 8000)
+    assert p.returncode == 0, p.stderr
+    assert (tmp_path / "-out.wav").is_file()
+    assert clean.safe("-x.wav") == "./-x.wav"
+    assert clean.safe("x.wav") == "x.wav"
+
+
+def test_download_failure_is_a_clean_error(tmp_path, monkeypatch):
+    def boom(url, timeout):
+        assert timeout == clean.DOWNLOAD_TIMEOUT_S
+        raise TimeoutError("timed out")
+
+    monkeypatch.setattr(clean.urllib.request, "urlopen", boom)
+    with pytest.raises(clean.CleanError, match="download failed"):
+        clean.fetch_rnnoise(tmp_path / "bd.rnnn")
+    assert not list(tmp_path.iterdir())
