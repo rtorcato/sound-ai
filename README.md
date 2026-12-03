@@ -9,6 +9,51 @@
 
 # sound-ai
 
-Agent skills for audio and sound work. Built for Claude, and meant to work with any agent that reads `SKILL.md` skills. Sibling repos: [design-ai](https://github.com/rtorcato/design-ai), [video-ai](https://github.com/rtorcato/video-ai) and [print3d-ai](https://github.com/rtorcato/print3d-ai).
+Voices, transcripts and clean audio, produced by your agent. Agent skills for audio work, built for Claude and meant to work with any agent that reads `SKILL.md` skills.
 
-> **Early days.** No skill has shipped yet.
+**Docs: https://docs.torcato.dev/sound-ai/**
+
+> **Planned.** No skill has shipped yet. Everything below describes planned behaviour from the [scope spike](https://github.com/rtorcato/sound-ai/issues/6), and nothing has been run or benchmarked. Each row flips to *shipped* when its code lands.
+
+Sibling repos: [design-ai](https://github.com/rtorcato/design-ai), [video-ai](https://github.com/rtorcato/video-ai) and [print3d-ai](https://github.com/rtorcato/print3d-ai).
+
+## Skills
+
+| Skill | What it does | Default engine | Stage |
+|---|---|---|---|
+| [`transcribe`](https://docs.torcato.dev/sound-ai/docs/skills/transcribe) | Audio or video to text, SRT, VTT and word-timed JSON | whisper.cpp (Mac), faster-whisper (CPU) | v1, planned |
+| [`voice`](https://docs.torcato.dev/sound-ai/docs/skills/voice) | Text or a script file to speech | Kokoro-82M, macOS `say` | v1, planned |
+| [`audio-cleanup`](https://docs.torcato.dev/sound-ai/docs/skills/audio-cleanup) | Denoise, loudness, trim silence, convert, measure | ffmpeg, DeepFilterNet | v1, planned |
+| [`ui-sounds`](https://docs.torcato.dev/sound-ai/docs/skills/ui-sounds) | Interface sounds built from tones, no model | procedural | next, planned |
+
+Music, sound effects and stem separation are later. Most good weights for them are non-commercial or revenue-capped.
+
+## Install
+
+Needs [ffmpeg](https://ffmpeg.org/) and Python 3. Once skills ship:
+
+```sh
+npx skills add rtorcato/sound-ai
+```
+
+Or install one skill with `--skill <name>`, for example `--skill audio-cleanup`. Model downloads happen on first use.
+
+## Guides
+
+- [Clean up a podcast episode](https://docs.torcato.dev/sound-ai/docs/guides/podcast-episode)
+- [Voice notes to Markdown](https://docs.torcato.dev/sound-ai/docs/guides/voice-notes)
+- [Narrate a video-ai video](https://docs.torcato.dev/sound-ai/docs/guides/narrate-video)
+
+## Principles
+
+- **Local first.** Defaults are local models with permissive licences. A hosted engine runs only when you name it.
+- **Private by default.** Transcripts of private recordings stay on your machine.
+- **Synthetic voices are labelled.** Voice cloning needs the speaker's consent, and never of a public figure.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). The docs site lives in `apps/docs` (Docusaurus): `pnpm --filter @rtorcato/sound-ai-docs start`.
+
+## Licence
+
+[MIT](LICENSE)

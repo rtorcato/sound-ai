@@ -1,0 +1,202 @@
+.hero {
+	padding: 56px 0 40px;
+	text-align: center;
+}
+.heroInner {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+.mark {
+	width: 64px;
+	height: 64px;
+}
+.wordmark {
+	margin: 16px 0 8px;
+	font-size: clamp(2.5rem, 8vw, 3.5rem);
+	letter-spacing: -0.03em;
+	line-height: 1;
+}
+.wordmark span {
+	color: var(--jt-muted);
+	font-weight: 500;
+}
+.tagline {
+	margin: 0;
+	color: var(--jt-heading);
+	font-size: 1.3rem;
+}
+.tagline2 {
+	margin: 6px 0 0;
+	max-width: 560px;
+	color: var(--jt-muted);
+}
+.buttons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 28px;
+}
+.section {
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 24px 20px 56px;
+}
+.head {
+	margin-bottom: 20px;
+}
+.h2 {
+	margin: 0;
+	font-size: 1.5rem;
+}
+.sub {
+	margin: 4px 0 0;
+	color: var(--jt-muted);
+}
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 14px;
+}
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 16px;
+	background: var(--jt-surface);
+	border: 1px solid var(--jt-border);
+	border-radius: 12px;
+	color: var(--jt-text);
+	text-decoration: none;
+}
+.card:hover {
+	border-color: var(--jt-accent-border);
+	color: var(--jt-text);
+	text-decoration: none;
+}
+.card p {
+	margin: 0;
+	color: var(--jt-muted);
+	font-size: 0.92rem;
+}
+.top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+.name {
+	color: var(--jt-heading);
+	font-weight: 600;
+}
+.chip {
+	padding: 2px 8px;
+	border: 1px solid var(--jt-border);
+	border-radius: 999px;
+	color: var(--jt-muted);
+	font-size: 0.72rem;
+}
+
+.demo {
+	display: grid;
+	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+	gap: 16px;
+	width: 100%;
+	margin-top: 32px;
+	text-align: left;
+}
+@media (max-width: 800px) {
+	.demo {
+		grid-template-columns: 1fr;
+	}
+}
+.wavePanel,
+.steps {
+	background: var(--jt-surface);
+	border: 1px solid var(--jt-border);
+	border-radius: 12px;
+	padding: 16px;
+}
+.waveRow {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 12px 0;
+}
+.waveRow + .waveRow {
+	border-top: 1px solid var(--jt-border);
+}
+.waveLabel {
+	color: var(--jt-muted);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.wave {
+	width: 100%;
+	height: 56px;
+}
+.barBefore {
+	fill: var(--jt-faint);
+}
+.barAfter {
+	fill: var(--jt-accent);
+}
+.caption {
+	margin: 8px 0 0;
+	color: var(--jt-muted);
+	font-size: 0.8rem;
+}
+.steps {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 0;
+	list-style: none;
+}
+.steps li {
+	display: flex;
+	gap: 12px;
+}
+.steps p {
+	margin: 2px 0 0;
+	color: var(--jt-muted);
+	font-size: 0.88rem;
+}
+.stepNum {
+	color: var(--jt-accent);
+	font-family: var(--ifm-font-family-monospace);
+	font-size: 0.8rem;
+}
+.pills {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	margin: 20px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.pills li {
+	padding: 2px 10px;
+	border: 1px solid var(--jt-border);
+	border-radius: 999px;
+	color: var(--jt-muted);
+	font-size: 0.8rem;
+}
+.note {
+	margin: 16px 0 0;
+	max-width: 560px;
+	color: var(--jt-muted);
+	font-size: 0.85rem;
+}
+.stack {
+	margin-top: auto;
+	color: var(--jt-muted);
+	font-size: 0.78rem;
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="sound-ai">
+	<title>sound-ai</title>
+	<!-- custom glyph in the lucide style (24px grid): a waveform: five level bars -->
+	<rect x=".5" y=".5" width="31" height="31" rx="7.5" fill="#a855f7" stroke="#7e22ce" stroke-opacity=".55"/>
+	<g transform="translate(6.72 6.72) scale(.7733)" fill="none" stroke="#18181b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M4 10v4"/>
+		<path d="M8 6v12"/>
+		<path d="M12 3v18"/>
+		<path d="M16 7v10"/>
+		<path d="M20 10v4"/>
+	</g>
+</svg>
