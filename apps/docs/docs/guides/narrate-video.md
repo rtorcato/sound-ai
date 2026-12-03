@@ -21,7 +21,7 @@ No sound-ai skill has shipped yet. This page describes the planned behaviour, ta
 
 ```sh
 python3 voice.py narrate beats.json voice/ \
-  --engine cmd --engine-cmd "sound-voice --engine kokoro --text-file {text_file} --out {out}"
+  --engine cmd --engine-cmd "python3 /path/to/sound-ai/skills/voice/scripts/voice.py --engine kokoro --text-file {text_file} --out {out}"
 ```
 
 ## 3. Retime from a recorded take (optional)
@@ -36,4 +36,4 @@ python3 voice.py retime beats.json --take take.wav --transcript "$(sound-transcr
 
 video-ai mixes and masters the muxed video, because loudness must be set after muxing.
 
-The `sound-voice` and `sound-transcribe` commands above are the planned names and may change when the skills ship.
+Step 2 uses the shipped [`voice`](../skills/voice.md) script. The `sound-transcribe` command in step 3 is a planned name and may change when `transcribe` ships.
