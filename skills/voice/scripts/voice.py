@@ -388,6 +388,8 @@ def compare(args: argparse.Namespace) -> dict:
         if not item:
             continue
         engine, _, voice = item.partition(":")
+        if voice.startswith("-"):
+            raise VoiceError(f"--voices: a voice name cannot start with '-', got {item!r}")
         if engine not in ("kokoro", "say", "piper") or not voice:
             raise VoiceError(f"--voices takes ENGINE:VOICE pairs with engine kokoro, say or piper, got {item!r}")
         picks.append((engine, voice))

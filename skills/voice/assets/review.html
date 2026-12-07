@@ -237,7 +237,8 @@ const kb = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)} KB` : 
 const dur = (s) => (s < 1 ? `${Math.round(s * 1000)} ms` : `${s.toFixed(2)} s`);
 const maxDur = UI ? Math.max(...D.v.map((v) => v.dur), ...Object.values(D.limits.dur)) : Math.max(...D.v.map((v) => v.dur));
 const db = (x, d = 1) => x.toFixed(d).replace("-", "−");
-const urlOf = (v) => (UI ? `${v.style}/${v.sound}.${v.fmts[ui.fmt] ? ui.fmt : Object.keys(v.fmts)[0]}` : v.f);
+const enc = (p) => p.split("/").map(encodeURIComponent).join("/");
+const urlOf = (v) => enc(UI ? `${v.style}/${v.sound}.${v.fmts[ui.fmt] ? ui.fmt : Object.keys(v.fmts)[0]}` : v.f);
 const pickedIn = (sound) => D.v.find((v) => v.sound === sound && isPick(v.f));
 
 // ---- the instruction the agent receives ----

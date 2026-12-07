@@ -271,3 +271,8 @@ def test_review_errors_on_an_empty_folder(stubs):
 def test_compare_rejects_bad_voice_pairs(stubs):
     p = cli(stubs, "compare", "--text", "Hi.", "--voices", "cmd:x", "--out-dir", stubs["tmp"] / "r")
     assert p.returncode == 1 and "ENGINE:VOICE" in p.stderr
+
+
+def test_compare_rejects_a_voice_that_looks_like_a_flag(stubs):
+    p = cli(stubs, "compare", "--text", "Hi.", "--voices", "say:-o", "--out-dir", stubs["tmp"] / "r")
+    assert p.returncode == 1 and "cannot start with" in p.stderr
