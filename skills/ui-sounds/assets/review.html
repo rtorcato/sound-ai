@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>review · __KIND__ · sound-ai</title>
+<!-- sound-ai review page. Built by `review DIR` in the ui-sounds and voice skills; design by Arcee, signed off 2026-12-07 (rtorcato/sound-ai#27). -->
+<!-- The skills fill in the data below. Keep skills/ui-sounds/assets/review.html and skills/voice/assets/review.html identical. -->
+<!-- Offline: no network calls, system fonts, audio linked by relative path. Shell and tokens match the design-ai and video-ai review pages. -->
+<style>
+:root{
+  --bg:#0A0E16; --panel:#111726; --panel2:#161D30; --line:#232C44; --line2:#2E3958;
+  --ink:#E6E9F2; --ink2:#A3ABC2; --ink3:#7B84A0;
+  --acc:#818CF8; --acc-ink:#0A0E16; --acc-soft:rgba(129,140,248,.14);
+  --pass:#34D399; --warn:#FBBF24; --fail:#FB7185; --pick:#FBBF24; --syn:#C4B5FD;
+  --sans:"Archivo",ui-sans-serif,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+html[data-theme=light]{
+  --bg:#F4F5F9; --panel:#FFFFFF; --panel2:#F0F2F8; --line:#DCE0EA; --line2:#C9CFDD;
+  --ink:#0E1322; --ink2:#3D4560; --ink3:#5A6380;
+  --acc:#4F46E5; --acc-ink:#FFFFFF; --acc-soft:rgba(79,70,229,.10);
+  --pass:#047857; --warn:#B45309; --fail:#BE123C; --pick:#B45309; --syn:#6D28D9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:13px/1.45 var(--sans);height:100vh;overflow:hidden}
+.mono{font-family:var(--mono)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,.cell:focus-visible,.vrow:focus-visible,.grp:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.app{display:grid;grid-template-columns:268px 1fr 352px;grid-template-rows:52px 1fr;height:100vh;gap:1px;background:var(--line)}
+.app>*{background:var(--bg)}
+header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--panel)}
+.logo{width:24px;height:24px;border-radius:6px;background:var(--acc);display:grid;place-items:center}
+.logo svg{width:15px;height:15px}
+.brand{font-weight:700;letter-spacing:-.01em}
+.crumb{color:var(--ink2);font-family:var(--mono);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sp{flex:1}
+.tally{display:flex;gap:2px;font-family:var(--mono);font-size:12px}
+.tally span{padding:4px 9px;background:var(--panel2);border:1px solid var(--line);white-space:nowrap}
+.tally span:first-child{border-radius:4px 0 0 4px}.tally span:last-child{border-radius:0 4px 4px 0}
+.dot{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:6px;vertical-align:1px}
+.d-pick{background:var(--pick)}.d-acc{background:var(--acc)}.d-skip{background:var(--ink3)}
+.meta{color:var(--ink3);font-size:12px;white-space:nowrap}
+.iconbtn{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2)}
+.rail{overflow:auto;padding:14px 12px}
+h3{font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin:4px 4px 10px}
+.src{border:1px solid var(--line);border-radius:6px;background:var(--panel);margin-bottom:5px;padding:6px 10px}
+.src .n{font-family:var(--mono);font-size:12px;color:var(--ink);overflow-wrap:anywhere}
+.src .s{font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.src .q{font-size:12.5px;color:var(--ink);margin-top:2px}
+.grp{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:6px 8px 6px 6px;border-radius:6px;cursor:pointer;width:100%;text-align:left}
+.grp:hover{background:var(--panel)}
+.grp.sel{background:var(--acc-soft);box-shadow:inset 2px 0 0 var(--acc)}
+.grp .num{width:20px;height:20px;border-radius:5px;border:1px solid var(--line2);display:grid;place-items:center;font:600 11px var(--mono);color:var(--ink2);background:var(--bg)}
+.grp .t{font-weight:600}
+.grp .c{font-family:var(--mono);font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grp>span:nth-child(2){min-width:0}
+.badge{font:600 10.5px/1 var(--mono);padding:4px 6px;border-radius:4px;letter-spacing:.02em;white-space:nowrap;color:var(--ink2);background:var(--panel2)}
+.badge.pk{color:var(--pick);background:color-mix(in srgb,var(--pick) 14%,transparent)}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin:0 4px}
+.fchip{font:11.5px var(--mono);padding:4px 8px;border:1px solid var(--line2);border-radius:14px;color:var(--ink2)}
+.fchip.on{background:var(--acc-soft);border-color:var(--acc);color:var(--ink)}
+.fchip em{font-style:normal;color:var(--ink3);margin-left:4px}
+.keys{font:11px/1.7 var(--mono);color:var(--ink3);margin:0 4px}
+.keys kbd{font:inherit;color:var(--ink2);border:1px solid var(--line2);border-radius:3px;padding:0 4px}
+.centre{display:grid;grid-template-rows:44px 1fr;min-height:0}
+.toolbar{display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line);overflow:hidden}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none}
+.seg button{padding:5px 11px;font-size:12px;color:var(--ink2);font-family:var(--mono)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--acc);color:var(--acc-ink);font-weight:600}
+.lbl{font-size:12px;color:var(--ink3);white-space:nowrap}
+.tog{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);white-space:nowrap}
+.sw{width:26px;height:15px;border-radius:8px;background:var(--line2);position:relative;display:inline-block}
+.sw:after{content:"";position:absolute;left:2px;top:2px;width:11px;height:11px;border-radius:6px;background:var(--ink2)}
+.sw.on{background:var(--acc)}.sw.on:after{left:auto;right:2px;background:var(--acc-ink)}
+.stage{overflow:auto;padding:16px;min-height:0}
+.empty{padding:40px;text-align:center;color:var(--ink3);font:12px var(--mono)}
+
+/* ---- waveform: bars from the file, played part in accent ---- */
+.wave{position:relative;height:100%;width:100%;overflow:hidden}
+.pwave .w{gap:0}.pwave .w i{border-radius:0}
+.wave .w{position:absolute;inset:0;display:flex;align-items:center;gap:1px;width:var(--span,100%)}
+.wave .w i{flex:1;min-width:1px;background:var(--ink3);border-radius:1px;opacity:.75}
+.wave .w.hot{clip-path:inset(0 calc(100% - var(--pos,0%)) 0 0)}
+.wave .w.hot i{background:var(--acc);opacity:1}
+.wave .lim{position:absolute;top:0;bottom:0;left:var(--lim);border-left:1px dashed var(--line2)}
+.wave .lim span{position:absolute;top:2px;left:4px;font:10px var(--mono);color:var(--ink3);white-space:nowrap}
+.wave .lim.r span{left:auto;right:4px;font:10px var(--mono);color:var(--ink3);white-space:nowrap}
+.nofile .w{opacity:.25}
+.missing{display:none;position:absolute;inset:0;place-items:center;text-align:center;font:11px var(--mono);color:var(--ink2)}
+.nofile .missing{display:grid}
+
+.play{width:30px;height:30px;border-radius:15px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;color:var(--ink);flex:none}
+.play svg{width:12px;height:12px}
+.play.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.pickb{width:26px;height:26px;border-radius:6px;background:var(--panel2);display:grid;place-items:center;color:var(--ink3);font-size:14px;flex:none}
+.pickb.on{background:var(--pick);color:#0A0E16}
+.notef{height:22px;padding:0 6px;border-radius:5px;background:var(--acc);color:var(--acc-ink);display:flex;align-items:center;font:600 10.5px var(--mono);gap:4px}
+
+/* ---- ui-sounds matrix ---- */
+.mx{display:grid;grid-template-columns:150px repeat(var(--cols),minmax(220px,1fr));gap:10px;align-items:stretch}
+.colh{display:flex;align-items:center;gap:8px;padding:0 2px 2px;font:600 12px var(--mono)}
+.colh small{font-weight:400;color:var(--ink3)}
+.rowh{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 4px;border-radius:8px}
+.rowh.sel{background:var(--acc-soft)}
+.rowh b{font-size:14px}
+.rowh .s{font:11px var(--mono);color:var(--ink3)}
+.rowh .rb{align-self:flex-start;font:11px var(--mono);color:var(--ink2);border:1px solid var(--line2);border-radius:12px;padding:2px 8px;margin-top:2px}
+.rowh .rb:hover{border-color:var(--acc);color:var(--ink)}
+.cell{border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;display:grid;grid-template-rows:auto 1fr auto;min-width:0}
+.cell:hover{border-color:var(--line2)}
+.cell.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.cell.cmp{border-color:var(--ink2)}
+.cell.picked{border-color:color-mix(in srgb,var(--pick) 55%,var(--line))}
+.ctop{display:flex;align-items:center;gap:8px;padding:8px 8px 0}
+.ctop .id{font:600 11px var(--mono);color:var(--ink2)}
+.cell.sel .ctop .id{color:var(--acc)}
+.cwave{height:58px;margin:8px 10px 6px;position:relative}
+.cinfo{display:flex;gap:8px;white-space:nowrap;align-items:center;padding:6px 9px 7px;font:11px var(--mono);color:var(--ink3);border-top:1px solid var(--line);overflow:hidden}
+.cinfo b{color:var(--ink);font-weight:500}
+.ok{color:var(--pass)}.bad{color:var(--fail)}
+.cmpb{font:600 10.5px var(--mono);padding:2px 6px;border-radius:4px;background:var(--panel2);color:var(--ink2)}
+
+/* ---- voice list ---- */
+.line{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:12px 14px;margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.line q{font-size:16px;font-weight:600;quotes:"“" "”";flex:1}
+.vlist{display:grid;gap:10px}
+.vrow{display:grid;grid-template-columns:auto 170px 1fr 300px;gap:14px;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 12px;cursor:pointer}
+.vrow:hover{border-color:var(--line2)}
+.vrow.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.vrow.cmp{border-color:var(--ink2)}
+.vrow.picked{border-color:color-mix(in srgb,var(--pick) 55%,var(--line))}
+.vname{min-width:0}
+.vname b{font-size:14px;display:block}
+.vname span{font:11px var(--mono);color:var(--ink3)}
+.vwave{height:44px;position:relative}
+.vend{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.syn{display:inline-flex;align-items:center;gap:5px;font:600 10.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:4px;color:var(--syn);background:color-mix(in srgb,var(--syn) 14%,transparent);border:1px solid color-mix(in srgb,var(--syn) 40%,transparent);white-space:nowrap}
+.syn svg{width:11px;height:11px}
+.vmeta{font:11px var(--mono);color:var(--ink3);white-space:nowrap}
+
+/* ---- A/B ---- */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.abp{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:12px;display:grid;gap:10px}
+.abp.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.abp.on{background:color-mix(in srgb,var(--acc) 6%,var(--panel))}
+.abh{display:flex;align-items:center;gap:8px}
+.abw{height:96px;position:relative}
+.abbar{grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-content:center;padding:6px}
+.abbar .btn{min-width:110px}
+.cdl{display:grid;grid-template-columns:64px 1fr;gap:4px 10px;font-size:12px}
+.cdl dt{color:var(--ink3)}.cdl dd{font-family:var(--mono);overflow-wrap:anywhere}
+.diff{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border-radius:3px;padding:0 4px;margin-left:-4px}
+
+/* ---- right ---- */
+.right{display:grid;grid-template-rows:auto 1fr;min-height:0}
+.insp{padding:14px 14px 12px;border-bottom:1px solid var(--line);overflow:auto;max-height:60vh}
+.idrow{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.idchip{font:600 12px var(--mono);padding:3px 7px;border-radius:4px;background:var(--acc);color:var(--acc-ink);white-space:nowrap}
+.ititle{font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pickt{margin-left:auto;display:flex;align-items:center;gap:6px;font:600 12px var(--mono);padding:4px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
+.pickt.on{background:color-mix(in srgb,var(--pick) 16%,transparent);border-color:var(--pick);color:var(--pick)}
+.player{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 10px;margin-bottom:10px}
+.player .play{width:36px;height:36px;border-radius:18px}
+.pwave{height:40px;flex:1;position:relative;min-width:0}
+.ptime{font:11px var(--mono);color:var(--ink3);white-space:nowrap;margin-left:4px}
+dl.info{display:grid;grid-template-columns:72px 1fr;gap:5px 10px;font-size:12px;margin-bottom:10px}
+dt{color:var(--ink3)} dd{font-family:var(--mono);color:var(--ink);overflow-wrap:anywhere}
+dd.p{font-family:var(--sans)}
+dd small{color:var(--ink3);font-size:11px}
+.synbox{border:1px solid color-mix(in srgb,var(--syn) 40%,transparent);background:color-mix(in srgb,var(--syn) 8%,transparent);border-radius:6px;padding:7px 9px;font-size:12px;color:var(--ink2);margin-bottom:10px;display:flex;gap:8px;align-items:flex-start}
+.synbox b{color:var(--syn)}
+textarea{width:100%;min-height:58px;resize:vertical;font:13px/1.4 var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:8px 10px}
+textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;padding:4px 9px;border:1px solid var(--line2);border-radius:14px;color:var(--ink2)}
+.chip:hover{border-color:var(--acc);color:var(--ink)}
+.addrow{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.addrow .lbl{font-size:11.5px;white-space:normal}
+.btn{padding:7px 12px;border-radius:6px;font-weight:600;font-size:12.5px;border:1px solid var(--line2)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.out{display:grid;grid-template-rows:auto auto 1fr auto;min-height:0;padding:14px}
+.chgs{max-height:24vh;overflow:auto}
+.chg{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);margin-bottom:6px;font-size:12.5px;cursor:pointer;width:100%;text-align:left}
+.chg .x{color:var(--ink3);font-size:15px;line-height:1;padding:0 4px}
+.chg .k{font:11px var(--mono);color:var(--ink3);display:block}
+.chg>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+pre{font:11.5px/1.55 var(--mono);color:var(--ink2);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 11px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;min-height:0;margin-top:6px}
+.copyrow{display:flex;align-items:center;gap:10px;margin-top:10px}
+.copyrow .btn{flex:1;padding:10px;font-size:13.5px}
+.copyrow .note{font-size:11.5px;color:var(--ink3);max-width:130px}
+@media (max-width:1100px){body{overflow:auto;height:auto}.app{display:block;height:auto}.rail,.right{border-top:1px solid var(--line)}.stage{min-height:50vh}.insp{max-height:none}
+  .mx{grid-template-columns:84px repeat(var(--cols),minmax(0,1fr));gap:8px}.rowh .rb{display:none}
+  .stage{padding:10px}.colh .rb,.cinfo span:nth-child(3),.ctop .id,.wave .lim span{display:none}.cinfo{gap:6px}.ctop .notef{font-size:0;padding:0 5px}.ctop .notef:before{content:"✎";font-size:11px}
+  .vrow{grid-template-columns:auto 1fr auto}.vwave{grid-column:1/-1;order:9}
+  header{flex-wrap:wrap;height:auto;padding:10px 12px}.meta{display:none}.toolbar{flex-wrap:wrap;height:auto;padding:8px 12px}.centre{grid-template-rows:auto 1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<audio id="au" preload="auto"></audio>
+<script>
+"use strict";
+const D = /*__DATA__*/null;
+const UI = D.kind === "ui-sounds";
+
+// ---- saved state: picks and notes, keyed by file stem so a re-run doesn't shuffle them ----
+const store = { picks: [], notes: {}, theme: null };
+try {
+  const raw = JSON.parse(localStorage.getItem(D.key) || "null");
+  if (raw && typeof raw === "object") {
+    if (Array.isArray(raw.picks)) store.picks = raw.picks.filter((x) => typeof x === "string");
+    if (raw.notes && typeof raw.notes === "object") for (const [k, v] of Object.entries(raw.notes)) if (typeof v === "string") store.notes[k] = v;
+    if (raw.theme === "light" || raw.theme === "dark") store.theme = raw.theme;
+  }
+} catch (e) {}
+const save = () => { try { localStorage.setItem(D.key, JSON.stringify(store)); } catch (e) {} };
+const files = new Set(D.v.map((v) => v.f));
+store.picks = store.picks.filter((f) => files.has(f));
+for (const f of Object.keys(store.notes)) if (!files.has(f)) delete store.notes[f];
+
+// ids: ui-sounds cells are "tap · soft"; voices are V1..Vn
+D.v.forEach((v, i) => { v.id = UI ? `${v.sound} · ${v.style}` : `V${i + 1}`; });
+const CHIPS = UI ? ["3 dB quieter", "3 dB louder", "shorter", "brighter", "softer", "use this style for every sound"]
+                 : ["slower", "faster", "warmer voice", "more pauses", "fix a pronunciation", "try another engine"];
+const ui = { view: UI ? "matrix" : "list", sel: D.v[0].f, cmp: [], show: "all", fmt: UI ? D.formats[0] : "wav", scale: "time", auto: true, draft: {}, copied: false, playing: null, pos: 0, queue: [] };
+const byFile = (f) => D.v.find((v) => v.f === f);
+const isPick = (f) => store.picks.includes(f);
+const isNote = (f) => Object.hasOwn(store.notes, f);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sq = (s) => (/^[\w@%+=:,./-]+$/.test(s) ? s : `'${s.split("'").join("'\\''")}'`);
+const draftOf = (f) => (Object.hasOwn(ui.draft, f) ? ui.draft[f] : store.notes[f] ?? "");
+const kb = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)} KB` : `${n} B`);
+const dur = (s) => (s < 1 ? `${Math.round(s * 1000)} ms` : `${s.toFixed(2)} s`);
+const maxDur = UI ? Math.max(...D.v.map((v) => v.dur), ...Object.values(D.limits.dur)) : Math.max(...D.v.map((v) => v.dur));
+const db = (x, d = 1) => x.toFixed(d).replace("-", "−");
+const urlOf = (v) => (UI ? `${v.style}/${v.sound}.${v.fmts[ui.fmt] ? ui.fmt : Object.keys(v.fmts)[0]}` : v.f);
+const pickedIn = (sound) => D.v.find((v) => v.sound === sound && isPick(v.f));
+
+// ---- the instruction the agent receives ----
+function instruction() {
+  const noted = D.v.filter((v) => isNote(v.f));
+  const picks = D.v.filter((v) => isPick(v.f));
+  if (!noted.length && !picks.length) return "";
+  const L = [];
+  if (UI) {
+    const by = {};
+    for (const v of picks) (by[v.style] ||= []).push(v.sound);
+    const parts = Object.entries(by).map(([st, s]) => `use style=${st} for ${s.join(" and ")}`);
+    for (const v of noted) if (store.notes[v.f].trim()) parts.push(`${v.sound} (${v.style}): ${store.notes[v.f].trim()}`);
+    L.push(`ui-sounds in ${D.dir}: ${parts.join("; ")}.`);
+    if (noted.length) L.push("");
+    noted.forEach((v, i) => {
+      const note = store.notes[v.f].trim() || "keep it";
+      L.push(`${i + 1}. ${v.sound} · ${v.style} (${D.dir}${v.style}/${v.sound}.wav, peak ${v.peak} dBFS): ${note}`);
+      const m = note.match(/(\d+(?:\.\d+)?)\s*dB\s*(quieter|louder)/i);
+      const flags = ["python3 skills/ui-sounds/scripts/ui_sounds.py generate", "--out", sq(`${D.dir}${v.style}`), "--style", v.style, "--sounds", v.sound];
+      if (m) {
+        const p = Math.min(-1, Math.max(-24, v.peak + (m[2].toLowerCase() === "quieter" ? -1 : 1) * Number(m[1])));
+        flags.push("--peak-db", String(p));
+        L.push(`   ${flags.join(" ")}`);
+      } else if (/use this style for every sound/i.test(note)) {
+        L.push(`   # keep style=${v.style} for all five; nothing to regenerate`);
+      } else {
+        L.push(`   # no flag for "${note}": change ${v.sound} in build() in ui_sounds.py, then`);
+        L.push(`   ${flags.join(" ")}`);
+      }
+    });
+    const left = D.sounds.filter((s) => !pickedIn(s));
+    L.push("", `Picked: ${picks.length ? picks.map((v) => `${v.sound}=${v.style}`).join(", ") : "none"}.${left.length ? ` Not picked yet: ${left.join(", ")}.` : ""}`);
+    L.push(`Write the new files over the old ones, run check, then rebuild this page: python3 skills/ui-sounds/scripts/ui_sounds.py review ${sq(D.dir.replace(/\/$/, ""))} --open`);
+  } else {
+    const p = picks[0];
+    L.push(p ? `voice in ${D.dir}: use ${p.voice} (${p.engine}, ${p.licence}). It is a synthetic voice; label it as one wherever it is published.`
+             : `voice in ${D.dir}: no voice picked yet.`);
+    if (noted.length) L.push("");
+    noted.forEach((v, i) => {
+      const note = store.notes[v.f].trim() || "keep it";
+      L.push(`${i + 1}. ${v.id} ${v.voice} (${D.dir}${v.f}, ${v.engine}): ${note}`);
+      const a = ["python3 skills/voice/scripts/voice.py", "--engine", v.engine, "--voice", v.voice];
+      if (/slower/i.test(note)) a.push("--speed", "0.9"); else if (/faster/i.test(note)) a.push("--speed", "1.1");
+      a.push("--text", sq(D.line), "--out", sq(`${D.dir}${v.f.replace(/(\.[^.]+)$/, "-r2$1")}`));
+      if (/slower|faster|keep it/i.test(note)) L.push(`   ${a.join(" ")}`);
+      else L.push(`   # no flag for "${note}": pick a voice or edit the text, then`, `   ${a.join(" ")}`);
+    });
+    L.push("", `Rebuild this page after: python3 skills/voice/scripts/voice.py review ${sq(D.dir.replace(/\/$/, ""))} --open`);
+  }
+  return L.join("\n");
+}
+
+// ---- audio ----
+const au = document.getElementById("au");
+function play(f, fromQueue = false) {
+  if (!fromQueue) ui.queue = [];
+  const v = byFile(f);
+  if (ui.playing === f && !au.paused && !fromQueue) { au.pause(); ui.playing = null; render(); return; }
+  au.src = urlOf(v); au.currentTime = 0;
+  ui.playing = f; ui.pos = 0;
+  au.play().catch(() => { document.querySelectorAll(`[data-wf="${CSS.escape(f)}"]`).forEach((el) => el.classList.add("nofile")); ui.playing = null; render(); });
+  render();
+}
+function playSeq(list) { if (!list.length) return; ui.queue = list.slice(1); ui.sel = list[0]; play(list[0], true); }
+au.addEventListener("ended", () => {
+  ui.pos = 100;
+  if (ui.queue.length) { const n = ui.queue.shift(); setTimeout(() => { ui.sel = n; play(n, true); }, 260); }
+  else { setTimeout(() => { ui.playing = null; ui.pos = 0; render(); }, 120); }
+  paintPos();
+});
+au.addEventListener("error", () => { if (ui.playing) document.querySelectorAll(`[data-wf="${CSS.escape(ui.playing)}"]`).forEach((el) => el.classList.add("nofile")); ui.playing = null; });
+function paintPos() {
+  document.querySelectorAll(".wave").forEach((el) => el.style.setProperty("--pos", el.dataset.wf === ui.playing ? `${ui.pos}%` : "0%"));
+  const t = document.getElementById("ptime"); const v = byFile(ui.sel);
+  if (t) t.textContent = `${ui.playing === ui.sel ? dur(au.currentTime || 0) : "0 ms"} / ${dur(v.dur)}`;
+}
+(function tick() { if (ui.playing && !au.paused && au.duration) { ui.pos = (au.currentTime / au.duration) * 100; paintPos(); } requestAnimationFrame(tick); })();
+
+// ---- rendering ----
+const ICON_PLAY = '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
+const ICON_STOP = '<svg viewBox="0 0 12 12" fill="currentColor"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/></svg>';
+const ICON_SYN = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 6h1M4 3.5v5M6 2v8M8 4v4M10.5 6h-1"/></svg>';
+const playBtn = (v, extra = "") => `<button class="play${ui.playing === v.f ? " on" : ""}" data-act="play" data-f="${esc(v.f)}" aria-label="${ui.playing === v.f ? "Stop" : "Play"} ${esc(v.id)}" ${extra}>${ui.playing === v.f ? ICON_STOP : ICON_PLAY}</button>`;
+const star = (v, cls = "pickb") => `<button class="${cls}${isPick(v.f) ? " on" : ""}" data-act="pick" data-f="${esc(v.f)}" title="Pick (P)" aria-pressed="${isPick(v.f)}" aria-label="Pick ${esc(v.id)}">★${cls === "pickt" ? ` ${isPick(v.f) ? "picked" : "pick"}` : ""}</button>`;
+function wave(v, opts = {}) {
+  const gain = Math.pow(10, v.peak / 20); // quieter files draw shorter bars
+  const bars = v.wf.map((a) => `<i style="height:${Math.max(4, a * gain * 100).toFixed(1)}%"></i>`).join("");
+  const span = UI && ui.scale === "time" && !opts.fit ? (v.dur / maxDur) * 100 : 100;
+  const lim = UI && opts.limit ? D.limits.dur[v.sound] : null;
+  const limHtml = lim && ui.scale === "time" && !opts.fit ? `<span class="lim${lim / maxDur > 0.7 ? " r" : ""}" style="--lim:${Math.min(99.5, (lim / maxDur) * 100)}%"><span>max ${dur(lim)}</span></span>` : "";
+  return `<div class="wave" data-wf="${esc(v.f)}" style="--span:${span}%"><div class="w">${bars}</div><div class="w hot">${bars}</div>${limHtml}<span class="missing">${esc(urlOf(v))}<br>not found next to this page</span></div>`;
+}
+const checks = (v) => {
+  const L = D.limits;
+  return { dur: v.dur <= L.dur[v.sound], peak: v.peak <= L.peak, size: Object.entries(v.fmts).every(([f, b]) => b <= L.bytes[f]) };
+};
+const okAll = (v) => Object.values(checks(v)).every(Boolean);
+
+function visible() {
+  let list = D.v;
+  if (ui.show === "picked") list = list.filter((v) => isPick(v.f));
+  if (ui.show === "noted") list = list.filter((v) => isNote(v.f));
+  return list;
+}
+
+function cell(v) {
+  const i = ui.cmp.indexOf(v.f);
+  return `<div class="cell${ui.sel === v.f ? " sel" : ""}${isPick(v.f) ? " picked" : ""}${i >= 0 && ui.sel !== v.f ? " cmp" : ""}" tabindex="0" data-act="select" data-f="${esc(v.f)}" aria-label="${esc(v.id)}">
+    <div class="ctop">${playBtn(v)}<span class="id">${esc(v.style)}</span><span class="sp"></span>${isNote(v.f) ? '<span class="notef">✎ note</span>' : ""}${i >= 0 ? `<span class="cmpb">${"AB"[i]}</span>` : ""}${star(v)}</div>
+    <div class="cwave">${wave(v, { limit: true })}</div>
+    <div class="cinfo"><span><b>${dur(v.dur)}</b></span><span>${db(v.peak)} dB</span><span>${kb(v.fmts[ui.fmt] ?? v.fmts.wav)} ${ui.fmt}</span><span class="sp"></span><span class="${okAll(v) ? "ok" : "bad"}" title="ui_sounds.py check limits">${okAll(v) ? "✓ check" : "✕ check"}</span></div></div>`;
+}
+
+function matrix() {
+  const list = visible();
+  if (!list.length) return `<div class="empty">Nothing matches this filter.</div>`;
+  const sounds = D.sounds.filter((s) => list.some((v) => v.sound === s));
+  let h = `<div class="mx" style="--cols:${D.styles.length}"><div></div>`;
+  for (const st of D.styles) h += `<div class="colh">${esc(st)} <small>${D.v.filter((v) => v.style === st).length} sounds</small><span class="sp"></span><button class="rb fchip" data-act="col" data-k="${esc(st)}" title="Play every sound in this style">▶ column</button></div>`;
+  for (const s of sounds) {
+    const sel = byFile(ui.sel).sound === s, pk = pickedIn(s);
+    h += `<div class="rowh${sel ? " sel" : ""}"><b>${esc(s)}</b><span class="s">max ${dur(D.limits.dur[s])}</span><span class="s">${pk ? `<span class="badge pk">★ ${esc(pk.style)}</span>` : "not picked"}</span><button class="rb" data-act="row" data-k="${esc(s)}" title="Play this sound in every style (R)">▶ row</button></div>`;
+    for (const st of D.styles) { const v = list.find((x) => x.sound === s && x.style === st); h += v ? cell(v) : `<div></div>`; }
+  }
+  return h + "</div>";
+}
+
+function voiceList() {
+  const list = visible();
+  let h = `<div class="line"><span class="lbl mono">LINE</span><q>${esc(D.line)}</q><button class="btn" data-act="all">▶ Play all voices</button></div>`;
+  if (!list.length) return h + `<div class="empty">Nothing matches this filter.</div>`;
+  h += `<div class="vlist">${list.map((v) => { const i = ui.cmp.indexOf(v.f); return `<div class="vrow${ui.sel === v.f ? " sel" : ""}${isPick(v.f) ? " picked" : ""}${i >= 0 && ui.sel !== v.f ? " cmp" : ""}" tabindex="0" data-act="select" data-f="${esc(v.f)}" aria-label="${esc(v.id)} ${esc(v.voice)}">
+    ${playBtn(v)}<div class="vname"><b>${esc(v.voice)}</b><span>${v.id} · ${esc(v.lang)} · ${esc(v.engine)}</span></div>
+    <div class="vwave">${wave(v)}</div>
+    <div class="vend"><span class="vmeta">${dur(v.dur)} · ${db(v.peak)} dB</span><span class="syn" title="Every voice here is machine-generated">${ICON_SYN}synthetic</span>${isNote(v.f) ? '<span class="notef">✎</span>' : ""}${i >= 0 ? `<span class="cmpb">${"AB"[i]}</span>` : ""}${star(v)}</div></div>`; }).join("")}</div>`;
+  return h;
+}
+
+function abView() {
+  const [a, b] = ui.cmp.map(byFile);
+  if (!a || !b) return `<div class="empty">Press <b>X</b> on two ${UI ? "sounds" : "voices"} to A/B them.<br>${ui.cmp.length} of 2 chosen. Then <kbd>A</kbd> and <kbd>B</kbd> play each side, <kbd>Tab</kbd> swaps mid-play.</div>`;
+  const rows = UI ? [["sound", "sound"], ["style", "style"], ["length", "dur"], ["peak", "peak"], ["rms", "rms"]] : [["voice", "voice"], ["engine", "engine"], ["licence", "licence"], ["length", "dur"], ["peak", "peak"]];
+  const fmt = (k, x) => (k === "dur" ? dur(x) : k === "peak" || k === "rms" ? `${x.toFixed(1)} dBFS` : x);
+  const pane = (v, o, L) => `<div class="abp${ui.sel === v.f ? " sel" : ""}${ui.playing === v.f ? " on" : ""}" data-act="select" data-f="${esc(v.f)}"><div class="abh"><span class="idchip">${L}</span><b>${esc(v.id)}</b><span class="sp"></span>${UI ? "" : `<span class="syn">${ICON_SYN}synthetic</span>`}${star(v)}</div>
+    <div class="abw">${wave(v, { fit: false })}</div>
+    <dl class="cdl">${rows.map(([l, k]) => `<dt>${l}</dt><dd><span class="${String(v[k]) !== String(o[k]) ? "diff" : ""}">${esc(fmt(k, v[k]))}</span></dd>`).join("")}</dl></div>`;
+  return `<div class="ab">${pane(a, b, "A")}${pane(b, a, "B")}<div class="abbar"><button class="btn${ui.playing === a.f ? " pri" : ""}" data-act="play" data-f="${esc(a.f)}">▶ A</button><button class="btn" data-act="swap">⇄ swap (Tab)</button><button class="btn${ui.playing === b.f ? " pri" : ""}" data-act="play" data-f="${esc(b.f)}">▶ B</button></div></div>`;
+}
+
+function render() {
+  if (!byFile(ui.sel)) ui.sel = D.v[0].f;
+  const sel = byFile(ui.sel);
+  const noteCount = D.v.filter((v) => isNote(v.f)).length;
+  const draft = draftOf(sel.f);
+  const text = instruction();
+  const dark = document.documentElement.dataset.theme !== "light";
+  const html = [];
+  const what = UI ? `${D.v.length} sounds × ${D.styles.length} styles` : `1 line · ${D.v.length} voices`;
+  const pickTally = UI ? `${D.sounds.filter(pickedIn).length}/${D.sounds.length} picked` : `${store.picks.length ? "1" : "0"} picked`;
+  html.push(`<header><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#0A0E16" stroke-width="2.4" stroke-linecap="round"><path d="M3 12h2M7 7v10M11 4v16M15 8v8M19 10v4M21 12h0"/></svg></div>
+    <span class="brand">review</span><span class="crumb">${esc(D.dir)} · ${UI ? "ui-sounds" : "voice"} · ${what}</span><span class="sp"></span>
+    <span class="tally"><span><i class="dot d-skip"></i>${D.v.length} ${UI ? "sounds" : "voices"}</span><span><i class="dot d-pick"></i>${pickTally}</span><span><i class="dot d-acc"></i>${noteCount} noted</span></span>
+    <span class="meta mono">built ${esc(D.made)} · offline</span><button class="iconbtn" data-act="theme" title="Switch theme" aria-label="Switch theme">${dark ? "☀" : "☾"}</button></header>`);
+
+  // rail
+  let rail = `<aside class="rail"><h3>Source</h3><div class="src"><div class="n">${esc(D.dir)}</div><div class="s">${UI ? `${D.v.reduce((n, v) => n + Object.keys(v.fmts).length, 0)} files · ${D.formats.join(", ")}` : `${D.v.length} wav · synthetic`}</div></div>`;
+  if (UI) {
+    rail += D.styles.map((st) => `<div class="src"><div class="n">style=${esc(st)}</div><div class="s">peak ${D.peakDb} dBFS · ${D.v.filter((v) => v.style === st && okAll(v)).length}/${D.v.filter((v) => v.style === st).length} pass check</div></div>`).join("");
+    rail += `<h3 style="margin-top:20px">Sounds</h3>${D.sounds.map((s, i) => { const pk = pickedIn(s); return `<button class="grp${sel.sound === s ? " sel" : ""}" data-act="sound" data-k="${s}"><span class="num">${i + 1}</span><span><div class="t">${s}</div><div class="c">max ${dur(D.limits.dur[s])}</div></span>${pk ? `<span class="badge pk">★ ${esc(pk.style)}</span>` : `<span class="badge">${D.styles.length}</span>`}</button>`; }).join("")}`;
+  } else {
+    rail += `<div class="src"><div class="s">line</div><div class="q">“${esc(D.line)}”</div></div>`;
+    rail += `<h3 style="margin-top:20px">Voices</h3>${D.v.map((v, i) => `<button class="grp${sel.f === v.f ? " sel" : ""}" data-act="select" data-f="${esc(v.f)}"><span class="num">${i + 1}</span><span><div class="t">${esc(v.voice)}</div><div class="c">${esc(v.engine)} · ${esc(v.lang)}</div></span>${isPick(v.f) ? '<span class="badge pk">★</span>' : '<span class="badge">syn</span>'}</button>`).join("")}`;
+  }
+  rail += `<h3 style="margin-top:20px">Show</h3><div class="filt">${[["all", D.v.length], ["picked", store.picks.length], ["noted", noteCount]].map(([k, n]) => `<button class="fchip${ui.show === k ? " on" : ""}" data-act="show" data-k="${k}" aria-pressed="${ui.show === k}">${k}<em>${n}</em></button>`).join("")}</div>
+    <h3 style="margin-top:20px">Keys</h3><div class="keys"><kbd>Space</kbd> play / stop · <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> move<br><kbd>P</kbd> pick · <kbd>N</kbd> note · <kbd>X</kbd> add to A/B<br>${UI ? "<kbd>R</kbd> play the row · " : "<kbd>R</kbd> play all · "}<kbd>C</kbd> copy the instruction</div></aside>`;
+  html.push(rail);
+
+  // centre
+  const views = UI ? [["matrix", "Matrix"], ["ab", "A/B"]] : [["list", "Voices"], ["ab", "A/B"]];
+  const label = ui.view === "ab" ? `A: ${ui.cmp[0] ? byFile(ui.cmp[0]).id : "-"} · B: ${ui.cmp[1] ? byFile(ui.cmp[1]).id : "-"}` : UI ? "pick one style per sound" : "pick one voice";
+  html.push(`<main class="centre"><div class="toolbar"><div class="seg">${views.map(([k, l]) => `<button class="${ui.view === k ? "on" : ""}" data-act="view" data-k="${k}">${l}</button>`).join("")}</div>
+    <span class="lbl mono">${esc(label)}</span><span class="sp"></span>
+    ${UI ? `<span class="lbl">Plays</span><div class="seg">${D.formats.map((f) => `<button class="${ui.fmt === f ? "on" : ""}" data-act="fmt" data-k="${f}" title="Hear the ${f} encode">${f}</button>`).join("")}</div>
+    <span class="lbl">Scale</span><div class="seg">${[["time", "same time"], ["fit", "fit"]].map(([k, l]) => `<button class="${ui.scale === k ? "on" : ""}" data-act="scale" data-k="${k}">${l}</button>`).join("")}</div>` : ""}
+    <button class="tog" data-act="auto" aria-pressed="${ui.auto}"><span class="sw${ui.auto ? " on" : ""}"></span>play on select</button></div>
+    <div class="stage" id="stage">${ui.view === "ab" ? abView() : UI ? matrix() : voiceList()}</div></main>`);
+
+  // inspector
+  const info = [];
+  if (UI) {
+    const c = checks(sel), L = D.limits;
+    info.push(["Sound", `<dd>${esc(sel.sound)}</dd>`], ["Style", `<dd>${esc(sel.style)}</dd>`]);
+    info.push(["Length", `<dd>${dur(sel.dur)} <small>of ${dur(L.dur[sel.sound])} max</small> <span class="${c.dur ? "ok" : "bad"}">${c.dur ? "✓" : "✕"}</span></dd>`]);
+    info.push(["Peak", `<dd>${db(sel.peak)} dBFS <small>limit ${L.peak}</small> <span class="${c.peak ? "ok" : "bad"}">${c.peak ? "✓" : "✕"}</span></dd>`]);
+    info.push(["RMS", `<dd>${db(sel.rms)} dBFS</dd>`]);
+    info.push(["Files", `<dd>${Object.entries(sel.fmts).map(([f, b]) => `${f} ${kb(b)}${b <= L.bytes[f] ? "" : ' <span class="bad">✕</span>'}`).join(" · ")}</dd>`]);
+    info.push(["Path", `<dd>${esc(D.dir + sel.style + "/" + sel.sound)}.{wav,ogg,mp3}</dd>`]);
+  } else {
+    info.push(["Voice", `<dd>${esc(sel.voice)} <small>${esc(sel.lang)}</small></dd>`], ["Engine", `<dd>${esc(sel.engine)}</dd>`], ["Licence", `<dd class="p">${esc(sel.licence)}</dd>`]);
+    info.push(["Length", `<dd>${dur(sel.dur)}</dd>`], ["Peak", `<dd>${db(sel.peak)} dBFS <small>rms ${db(sel.rms)}</small></dd>`], ["File", `<dd>${esc(D.dir + sel.f)} <small>${kb(sel.bytes)}</small></dd>`]);
+  }
+  html.push(`<aside class="right"><div class="insp"><h3 style="margin-left:0">Selected</h3>
+    <div class="idrow"><span class="idchip">${esc(UI ? sel.sound : sel.id)}</span><span class="ititle mono">${esc(UI ? sel.style : sel.voice)}</span>${star(sel, "pickt")}</div>
+    <div class="player">${playBtn(sel)}<div class="pwave">${wave(sel, { fit: true })}</div><span class="ptime" id="ptime">0 ms / ${dur(sel.dur)}</span></div>
+    ${UI ? "" : `<div class="synbox"><span class="syn">${ICON_SYN}synthetic</span><span>Machine-generated voice. The instruction tells the agent to label it as one wherever it is published.</span></div>`}
+    <dl class="info">${info.map(([k, dd]) => `<dt>${k}</dt>${dd}`).join("")}</dl>
+    <textarea id="note" placeholder="What should change? Leave empty to just keep it." aria-label="What should change">${esc(draft)}</textarea>
+    <div class="chips">${CHIPS.map((c) => `<button class="chip" data-act="chip" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+    <div class="addrow"><span class="lbl">${UI ? "Keeps the style and formats." : "Keeps the voice and engine."}</span><button class="btn" data-act="add">${isNote(sel.f) ? "Update the note" : "Add to the instruction"}</button></div></div>
+    <div class="out"><h3 style="margin-left:0">Instruction · ${store.picks.length} pick${store.picks.length === 1 ? "" : "s"}, ${noteCount} change${noteCount === 1 ? "" : "s"}</h3>
+    <div class="chgs">${D.v.filter((v) => isNote(v.f)).map((v) => `<div class="chg" role="button" tabindex="0" data-act="select" data-f="${esc(v.f)}"><span class="idchip" style="font-size:11px">${esc(UI ? v.sound : v.id)}</span><span><span class="k">${esc(UI ? v.style : v.voice)}</span>${esc(store.notes[v.f] || "keep it")}</span><button class="x" data-act="unnote" data-f="${esc(v.f)}" aria-label="Remove the note for ${esc(v.id)}">×</button></div>`).join("")}</div>
+    <pre>${text ? esc(text) : `Pick a ${UI ? "style for a sound" : "voice"} or add a note and the instruction appears here.`}</pre>
+    <div class="copyrow"><button class="btn pri" data-act="copy"${text ? "" : " disabled"}>${ui.copied ? "Copied" : "Copy the instruction"}</button><span class="note">Paste it back into the agent's chat.</span></div></div></aside>`);
+  const keep = document.getElementById("stage")?.scrollTop ?? 0;
+  document.getElementById("app").innerHTML = html.join("");
+  const st = document.getElementById("stage"); if (st) st.scrollTop = keep;
+  paintPos();
+}
+
+// ---- actions ----
+const setTheme = (t) => { document.documentElement.dataset.theme = t; };
+setTheme(store.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+function commit() { store.notes[ui.sel] = draftOf(ui.sel).trim(); delete ui.draft[ui.sel]; save(); }
+function togglePick(f) {
+  const v = byFile(f);
+  if (isPick(f)) store.picks = store.picks.filter((x) => x !== f);
+  else store.picks = [...store.picks.filter((x) => (UI ? byFile(x).sound !== v.sound : false)), f]; // one per sound / one voice
+  save();
+}
+function toggleCmp(f) { ui.cmp = ui.cmp.includes(f) ? ui.cmp.filter((x) => x !== f) : [...ui.cmp, f].slice(-2); }
+function select(f) { ui.sel = f; if (ui.auto) play(f); }
+function move(dx, dy) {
+  if (UI && ui.view === "matrix") {
+    const v = byFile(ui.sel), si = D.sounds.indexOf(v.sound), ti = D.styles.indexOf(v.style);
+    const s = D.sounds[(si + dy + D.sounds.length) % D.sounds.length], t = D.styles[(ti + dx + D.styles.length) % D.styles.length];
+    const n = D.v.find((x) => x.sound === s && x.style === t); if (n) select(n.f); return;
+  }
+  const list = visible(); if (!list.length) return;
+  const i = list.findIndex((v) => v.f === ui.sel); select(list[(i + (dx || dy) + list.length) % list.length].f);
+}
+async function copy() {
+  const text = instruction(); if (!text) return;
+  try { await navigator.clipboard.writeText(text); } catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e2) {} ta.remove(); }
+  ui.copied = true; render(); setTimeout(() => { ui.copied = false; render(); }, 1600);
+}
+function focusNote() { const t = document.getElementById("note"); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
+
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const a = el.dataset.act, f = el.dataset.f;
+  if (a === "select") { if (e.target.closest('[data-act="pick"],[data-act="unnote"],[data-act="play"]')) return; if (e.shiftKey) toggleCmp(f); select(f); return; }
+  else if (a === "play") { ui.sel = f; play(f); return; }
+  else if (a === "pick") togglePick(f);
+  else if (a === "unnote") { e.stopPropagation(); delete store.notes[f]; delete ui.draft[f]; save(); }
+  else if (a === "view") ui.view = el.dataset.k;
+  else if (a === "show") ui.show = el.dataset.k;
+  else if (a === "fmt") ui.fmt = el.dataset.k;
+  else if (a === "scale") ui.scale = el.dataset.k;
+  else if (a === "auto") ui.auto = !ui.auto;
+  else if (a === "sound") { const v = pickedIn(el.dataset.k) || D.v.find((x) => x.sound === el.dataset.k); ui.view = "matrix"; select(v.f); return; }
+  else if (a === "row") { playSeq(D.v.filter((v) => v.sound === el.dataset.k).map((v) => v.f)); return; }
+  else if (a === "col") { playSeq(D.v.filter((v) => v.style === el.dataset.k).map((v) => v.f)); return; }
+  else if (a === "all") { playSeq(visible().map((v) => v.f)); return; }
+  else if (a === "swap") { swap(); return; }
+  else if (a === "theme") { const t = document.documentElement.dataset.theme === "light" ? "dark" : "light"; setTheme(t); store.theme = t; save(); }
+  else if (a === "chip") { const cur = draftOf(ui.sel).trim(); ui.draft[ui.sel] = cur ? `${cur}, ${el.dataset.c}` : el.dataset.c; render(); focusNote(); return; }
+  else if (a === "add") commit();
+  else if (a === "copy") { copy(); return; }
+  render();
+});
+function swap() { // A/B: jump to the other side at the same relative position
+  const [a, b] = ui.cmp; if (!a || !b) return;
+  const to = ui.playing === a ? b : a, rel = au.duration ? au.currentTime / au.duration : 0;
+  ui.sel = to; play(to, true); au.addEventListener("loadedmetadata", () => { au.currentTime = rel * au.duration; }, { once: true });
+}
+document.addEventListener("input", (e) => { if (e.target.id === "note") ui.draft[ui.sel] = e.target.value; });
+document.addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (/^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)) { if (e.key === "Escape") e.target.blur(); return; }
+  const k = e.key.toLowerCase();
+  if (k === " ") play(ui.sel);
+  else if (k === "arrowright") move(1, 0); else if (k === "arrowleft") move(-1, 0);
+  else if (k === "arrowdown") move(0, 1); else if (k === "arrowup") move(0, -1);
+  else if (k === "p") { togglePick(ui.sel); render(); }
+  else if (k === "x") { toggleCmp(ui.sel); render(); }
+  else if (k === "r") { if (UI) playSeq(D.v.filter((v) => v.sound === byFile(ui.sel).sound).map((v) => v.f)); else playSeq(visible().map((v) => v.f)); }
+  else if (k === "a" && ui.cmp[0]) { ui.sel = ui.cmp[0]; play(ui.cmp[0]); }
+  else if (k === "b" && ui.cmp[1]) { ui.sel = ui.cmp[1]; play(ui.cmp[1]); }
+  else if (k === "tab" && ui.view === "ab") swap();
+  else if (k === "n") { e.preventDefault(); focusNote(); return; }
+  else if (k === "c") { copy(); return; }
+  else if (k === "escape") { ui.view = UI ? "matrix" : "list"; render(); }
+  else return;
+  e.preventDefault();
+});
+render();
+</script>
+</body>
+</html>

@@ -27,6 +27,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import review_page  # noqa: E402  (sits next to this script)
+
 FORMATS = {".wav", ".aiff", ".aif", ".mp3"}
 ENGINES = ("auto", "kokoro", "say", "piper", "cmd")
 SAY_WPM = 175  # macOS default speaking rate, scaled by --speed
@@ -354,7 +357,133 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
+# ---- compare and review: one line in several voices, judged by ear in review.html ---------------
+
+MANIFEST = "voices.json"
+AUDIO_EXT = (".wav", ".aiff", ".aif", ".mp3")
+
+
+def file_stem(engine: str, voice: str) -> str:
+    return f"{engine}-{re.sub(r'[^A-Za-z0-9_.-]+', '_', Path(voice).stem if voice.endswith('.onnx') else voice)}"
+
+
+def voice_lang(engine: str, voice: str) -> str:
+    if engine == "kokoro" and voice[:1] in KOKORO_VOICES:
+        return KOKORO_VOICES[voice[0]][0]
+    if engine == "say":
+        try:
+            for v in say_voices():
+                if v["voice"] == voice or v["voice"].split(" (")[0] == voice:
+                    return v["language"].replace("_", "-")
+        except VoiceError:
+            pass
+    return ""
+
+
+def compare(args: argparse.Namespace) -> dict:
+    """Speak the same text with each ENGINE:VOICE into DIR, record them in DIR/voices.json."""
+    out_dir = Path(args.out_dir)
+    picks = []
+    for item in (x.strip() for x in args.voices.split(",")):
+        if not item:
+            continue
+        engine, _, voice = item.partition(":")
+        if engine not in ("kokoro", "say", "piper") or not voice:
+            raise VoiceError(f"--voices takes ENGINE:VOICE pairs with engine kokoro, say or piper, got {item!r}")
+        picks.append((engine, voice))
+    if not picks:
+        raise VoiceError("--voices is empty")
+    text = read_text(args)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for engine, voice in picks:
+        f = f"{file_stem(engine, voice)}.wav"
+        if any(r["f"] == f for r in rows):
+            continue
+        one = argparse.Namespace(text=text, text_file=None, out=str(out_dir / f), engine=engine, voice=voice,
+                                 speed=args.speed, backend=args.backend, engine_cmd=None)
+        res = synthesize(one)
+        rows.append({"f": f, "engine": engine, "voice": res["voice"], "licence": res["licence"],
+                     "lang": voice_lang(engine, voice), "synthetic": True})
+    manifest = {"line": text.strip(), "speed": args.speed, "voices": rows}
+    (out_dir / MANIFEST).write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return manifest
+
+
+def review(directory: Path) -> dict:
+    """Page data for review.html: the voices in voices.json, then any other audio in DIR."""
+    if not directory.is_dir():
+        raise VoiceError(f"not a folder: {directory}")
+    manifest = {}
+    mp = directory / MANIFEST
+    if mp.is_file():
+        try:
+            manifest = json.loads(mp.read_text(encoding="utf-8"))
+        except ValueError as e:
+            raise VoiceError(f"{mp}: not valid JSON ({e})") from None
+    known = {r["f"]: r for r in manifest.get("voices", []) if isinstance(r, dict) and isinstance(r.get("f"), str)}
+    files = sorted(p.name for p in directory.iterdir() if p.is_file() and p.suffix.lower() in AUDIO_EXT
+                   and not p.name.startswith("."))
+    order = [f for f in known if f in files] + [f for f in files if f not in known]
+    entries = []
+    for f in order:
+        r = known.get(f)
+        if r is None:  # not from `compare`: guess ENGINE-VOICE from the name, and say the licence is unknown
+            engine, _, voice = Path(f).stem.partition("-")
+            if engine not in ("kokoro", "say", "piper") or not voice:
+                engine, voice = "unknown", Path(f).stem
+            r = {"engine": engine, "voice": voice, "lang": "",
+                 "licence": "unknown: check it before publishing"}
+        try:
+            m = review_page.measure(directory / f)
+        except review_page.ReviewError as e:
+            raise VoiceError(str(e)) from None
+        entries.append({"f": f, "engine": str(r.get("engine", "")), "voice": str(r.get("voice", "")),
+                        "licence": str(r.get("licence", "")), "lang": str(r.get("lang", "")),
+                        "synthetic": True, "bytes": (directory / f).stat().st_size, **m})
+    if not entries:
+        raise VoiceError(f"no .wav, .aiff or .mp3 files in {directory}")
+    return review_page.page_data("voice", directory, entries, line=str(manifest.get("line", "")),
+                                 speed=manifest.get("speed", 1.0))
+
+
+def run_review_cmd(argv: list[str]) -> int:
+    p = argparse.ArgumentParser(prog="voice.py", description="Compare voices by ear in an offline review.html.")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("compare", help="speak one line in several voices into DIR, then write DIR/review.html")
+    src = c.add_mutually_exclusive_group(required=True)
+    src.add_argument("--text", help="text to speak")
+    src.add_argument("--text-file", help="UTF-8 text file to speak; - reads stdin")
+    c.add_argument("--voices", required=True, help="comma list of ENGINE:VOICE, e.g. say:Daniel,kokoro:af_heart")
+    c.add_argument("--out-dir", required=True, help="folder for the takes, voices.json and review.html")
+    c.add_argument("--speed", type=float, default=1.0)
+    c.add_argument("--backend", choices=("auto", "mlx", "onnx"), default="auto", help="Kokoro backend")
+    c.add_argument("--open", action="store_true", help="open the page in the default browser")
+    r = sub.add_parser("review", help="rebuild DIR/review.html from the audio in DIR")
+    r.add_argument("dir")
+    r.add_argument("--open", action="store_true", help="open the page in the default browser")
+    args = p.parse_args(argv)
+    try:
+        if args.cmd == "compare":
+            compare(args)
+            d = Path(args.out_dir)
+        else:
+            d = Path(args.dir)
+        data = review(d)
+        out = review_page.write(d, data, args.open)
+        print(json.dumps({"review": str(out), "voices": [{k: v[k] for k in ("f", "engine", "voice", "licence")}
+                                                         for v in data["v"]], "synthetic": True}, indent=2))
+        print(f"synthetic voices: {len(data['v'])} takes; review page {out}", file=sys.stderr)
+    except VoiceError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in ("compare", "review"):
+        return run_review_cmd(argv)
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
