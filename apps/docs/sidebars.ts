@@ -19,7 +19,7 @@ const sidebars: SidebarsConfig = {
 			'skills/ui-sounds',
 		]),
 		section('Guides', ['guides/podcast-episode', 'guides/voice-notes', 'guides/narrate-video']),
-		section('Reference', ['loudness-targets']),
+		section('Reference', ['loudness-targets', 'companion-skills']),
 	],
 }
 
