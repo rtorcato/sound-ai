@@ -9,6 +9,10 @@ Choosing a sound or a voice is a listening job. The review page puts every candi
 
 `ui-sounds` and `voice` both build it. It is made by the skill's script, not hosted anywhere.
 
+![The ui-sounds review page: a grid of five sounds by two styles, with each cell's waveform, length, peak, size and check result, a sound list on the left and the selected cell on the right](../static/img/review/ui-sounds-grid.png)
+
+The ui-sounds page for a `soft` and a `crisp` run. Each row is a sound, each column a style, and the left list shows how many are picked. The bar above the grid sets the format that plays and whether waveforms share one time scale.
+
 ## ui-sounds: compare styles
 
 Generate each style into its own folder under one run folder, then build the page:
@@ -22,6 +26,10 @@ python3 $S review out/sounds --open
 `review DIR` writes `DIR/review.html`, a grid of sounds by styles built from the `DIR/<style>/` folders. Each cell shows the file's length, peak, size per format and the `check` result. `--open` opens the page in your browser.
 
 In the page you play each sound (wav, ogg or mp3), pick one style per sound, add notes, and A/B two cells. The instruction you copy back looks like `use style=soft for tap and toggle; error (soft): 3 dB quieter`.
+
+![The A/B view with tap crisp as A and tap soft as B, side by side with the same measurements, and a note typed in the side panel](../static/img/review/ui-sounds-ab-note.png)
+
+Here `tap` has one pick (`crisp`), a note on `soft`, and the two cells open in A/B. The A/B view puts both measurements side by side, and `Tab` swaps sides while playing. The side panel holds the pick, the note and quick chips such as "3 dB quieter".
 
 A flat folder, with sounds directly in `DIR`, is an error that says how to lay it out. See [`ui-sounds`](./skills/ui-sounds.md).
 
@@ -38,6 +46,16 @@ python3 $S review out/voice --open
 Each take is `DIR/<engine>-<voice>.wav`, and `DIR/voices.json` records the line, engine, voice, licence and language. Audio in the folder that `compare` did not write is listed with the licence "unknown: check it before publishing".
 
 In the page you play each take, pick one voice, add notes, and A/B two takes. The instruction you copy back names the voice, its engine and licence, and says to label it as synthetic wherever it is published. See [`voice`](./skills/voice.md).
+
+![The voice review page: two takes of one line, each tagged SYNTHETIC, with the picked voice's engine and licence in the side panel](../static/img/review/voice-synthetic.png)
+
+The voice page for one line spoken by two `say` voices. Every take carries the SYNTHETIC tag, and the side panel shows the engine and licence of the picked voice.
+
+## The instruction you copy back
+
+![The instruction panel listing one change and the text that Copy the instruction puts on the clipboard](../static/img/review/copy-instruction.png)
+
+Every pick and note is turned into one plain-text instruction at the bottom of the page. **Copy the instruction** puts it on the clipboard, ready to paste into your agent's chat. It names the run folder and the files, and ends with the command that rebuilds the page.
 
 ## How the page behaves
 
