@@ -19,7 +19,9 @@ No sound-ai skill has shipped yet. This page describes the planned behaviour, ta
 | [`transcribe`](./skills/transcribe.md) | Audio or video to text, SRT, VTT and word-timed JSON | v1, planned |
 | [`voice`](./skills/voice.md) | Text or a script file to speech, through one CLI over several engines | v1, planned |
 | [`audio-cleanup`](./skills/audio-cleanup.md) | Denoise, loudness, trim silence, convert, measure | v1, planned |
-| [`ui-sounds`](./skills/ui-sounds.md) | Short interface sounds built from tones, no model | v1 (preview page planned) |
+| [`ui-sounds`](./skills/ui-sounds.md) | Short interface sounds built from tones, no model | v1, with an offline review page |
+
+To compare outputs by ear, open the [Review page](./review.md): one offline page for `ui-sounds` styles and `voice` takes, with picks you copy back to your agent.
 
 Music, sound effects and stem separation are later. Most good weights for them are non-commercial or revenue-capped, so they wait until the licences are sorted.
 

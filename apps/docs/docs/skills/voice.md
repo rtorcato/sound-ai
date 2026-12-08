@@ -91,15 +91,11 @@ Piper voices live in `~/.cache/sound-ai/piper/` (or `PIPER_VOICES`), one `.onnx`
 
 ## Compare voices
 
-`compare` speaks one line in several voices into a folder, then writes an offline review page next to the takes:
-
 ```sh
-S=skills/voice/scripts/voice.py
-python3 $S compare --text "Your export is ready." --voices say:Daniel,say:Samantha,kokoro:af_heart --out-dir out/voice --open
-python3 $S review out/voice --open   # rebuild the page after adding or replacing takes
+python3 skills/voice/scripts/voice.py compare --text "Your export is ready." --voices say:Daniel,kokoro:af_heart --out-dir out/voice --open
 ```
 
-Each take is `DIR/<engine>-<voice>.wav`, and `DIR/voices.json` records the line, engine, voice and licence. `review.html` is one static file that works opened from disk, with no server or network; audio is linked by relative path, never embedded. Every row is tagged SYNTHETIC. You play each take, pick one voice, add notes, A/B two takes, and copy back one instruction that names the voice, its engine and licence, and says to label it as synthetic wherever it is published. Picks and notes stay in the browser's localStorage. Audio in the folder that `compare` did not write is listed with its licence as unknown.
+`compare` speaks one line in each voice and writes an offline review page next to the takes. `review DIR` rebuilds it. See [Review page](../review.md#voice-compare-voices) for the output files and what the page does.
 
 ## For video-ai
 
