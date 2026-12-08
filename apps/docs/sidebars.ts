@@ -18,6 +18,7 @@ const sidebars: SidebarsConfig = {
 			'skills/audio-cleanup',
 			'skills/ui-sounds',
 		]),
+		section('Review', ['review']),
 		section('Guides', ['guides/podcast-episode', 'guides/voice-notes', 'guides/narrate-video']),
 		section('Reference', ['loudness-targets', 'companion-skills']),
 	],

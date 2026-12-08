@@ -21,7 +21,7 @@ No sound-ai skill has shipped yet. This page describes the planned behaviour, ta
 | [`audio-cleanup`](./skills/audio-cleanup.md) | Denoise, loudness, trim silence, convert, measure | v1, planned |
 | [`ui-sounds`](./skills/ui-sounds.md) | Short interface sounds built from tones, no model | v1, with an offline review page |
 
-To compare outputs by ear, see the [Review page](./skills/ui-sounds.md#review-page) section of `ui-sounds` and [Compare voices](./skills/voice.md#compare-voices) in `voice`.
+To compare outputs by ear, open the [Review page](./review.md): one offline page for `ui-sounds` styles and `voice` takes, with picks you copy back to your agent.
 
 Music, sound effects and stem separation are later. Most good weights for them are non-commercial or revenue-capped, so they wait until the licences are sorted.
 
