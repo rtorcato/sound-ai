@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Enforces the skill rules in CLAUDE.md. Node built-ins only.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { basename, join, relative } from 'node:path'
+import { basename, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..')
@@ -10,6 +10,8 @@ const MAX_BYTES = 1024 * 1024
 const MAX_SKILL_LINES = 500
 const BANNED_WEIGHTS = [/\.onnx$/i, /\.gguf$/i, /\.safetensors$/i, /\.bin$/i, /\.pt$/i, /\.ckpt$/i]
 const AUDIO = [/\.wav$/i, /\.mp3$/i, /\.m4a$/i, /\.ogg$/i, /\.flac$/i]
+// Audio may live only in test fixtures and the docs demo of the review page (generated tones, no model).
+const AUDIO_OK = [join('tests', 'fixtures'), join('apps', 'docs', 'static', 'demo')]
 const LICENCE = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'LICENCE', 'LICENCE.md', 'LICENCE.txt']
 // Non-commercial, revenue-capped or otherwise non-permissive: never a default.
 const DENYLIST = [
@@ -107,8 +109,10 @@ for (const file of walk(ROOT)) {
 	const name = basename(file)
 	if (BANNED_WEIGHTS.some((re) => re.test(name)))
 		fail(`${rel}: model weights must not be committed`)
-	else if (AUDIO.some((re) => re.test(name)) && !rel.startsWith(join('tests', 'fixtures')))
-		fail(`${rel}: audio files must not be committed (only under tests/fixtures/)`)
+	else if (AUDIO.some((re) => re.test(name)) && !AUDIO_OK.some((dir) => rel.startsWith(dir + sep)))
+		fail(
+			`${rel}: audio files must not be committed (only under tests/fixtures/ or apps/docs/static/demo/)`
+		)
 	else if (statSync(file).size > MAX_BYTES) fail(`${rel}: over ${MAX_BYTES / 1024} KiB`)
 }
 
