@@ -48,7 +48,7 @@ def _ffmpeg_samples(path: Path) -> tuple[int, list[float]]:
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         raise ReviewError(f"ffmpeg not found on PATH (needed to measure {path.name})")
-    cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-i", str(path), "-ac", "1", "-ar", str(DECODE_RATE),
+    cmd = [ffmpeg, "-hide_banner", "-loglevel", "error", "-protocol_whitelist", "file", "-i", f"file:{path}", "-ac", "1", "-ar", str(DECODE_RATE),
            "-f", "s16le", "-"]
     proc = subprocess.run(cmd, capture_output=True)
     if proc.returncode != 0:
