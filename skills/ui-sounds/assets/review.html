@@ -229,6 +229,7 @@ const CHIPS = UI ? ["3 dB quieter", "3 dB louder", "shorter", "brighter", "softe
 const ui = { view: UI ? "matrix" : "list", sel: D.v[0].f, cmp: [], show: "all", fmt: UI ? D.formats[0] : "wav", scale: "time", auto: true, draft: {}, copied: false, playing: null, pos: 0, queue: [] };
 const byFile = (f) => D.v.find((v) => v.f === f);
 const isPick = (f) => store.picks.includes(f);
+const oneLine = (s) => s.replace(/\s*[\r\n]+\s*/g, " ").trim();  // a newline in a note must not become a line of its own in the instruction
 const isNote = (f) => Object.hasOwn(store.notes, f);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const sq = (s) => (/^[\w@%+=:,./-]+$/.test(s) ? s : `'${s.split("'").join("'\\''")}'`);
@@ -251,11 +252,11 @@ function instruction() {
     const by = {};
     for (const v of picks) (by[v.style] ||= []).push(v.sound);
     const parts = Object.entries(by).map(([st, s]) => `use style=${st} for ${s.join(" and ")}`);
-    for (const v of noted) if (store.notes[v.f].trim()) parts.push(`${v.sound} (${v.style}): ${store.notes[v.f].trim()}`);
+    for (const v of noted) if (oneLine(store.notes[v.f])) parts.push(`${v.sound} (${v.style}): ${oneLine(store.notes[v.f])}`);
     L.push(`ui-sounds in ${D.dir}: ${parts.join("; ")}.`);
     if (noted.length) L.push("");
     noted.forEach((v, i) => {
-      const note = store.notes[v.f].trim() || "keep it";
+      const note = oneLine(store.notes[v.f]) || "keep it";
       L.push(`${i + 1}. ${v.sound} · ${v.style} (${D.dir}${v.style}/${v.sound}.wav, peak ${v.peak} dBFS): ${note}`);
       const m = note.match(/(\d+(?:\.\d+)?)\s*dB\s*(quieter|louder)/i);
       const flags = ["python3 skills/ui-sounds/scripts/ui_sounds.py generate", "--out", sq(`${D.dir}${v.style}`), "--style", v.style, "--sounds", v.sound];
@@ -279,7 +280,7 @@ function instruction() {
              : `voice in ${D.dir}: no voice picked yet.`);
     if (noted.length) L.push("");
     noted.forEach((v, i) => {
-      const note = store.notes[v.f].trim() || "keep it";
+      const note = oneLine(store.notes[v.f]) || "keep it";
       L.push(`${i + 1}. ${v.id} ${v.voice} (${D.dir}${v.f}, ${v.engine}): ${note}`);
       const a = ["python3 skills/voice/scripts/voice.py", "--engine", v.engine, "--voice", v.voice];
       if (/slower/i.test(note)) a.push("--speed", "0.9"); else if (/faster/i.test(note)) a.push("--speed", "1.1");
