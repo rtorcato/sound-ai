@@ -47,6 +47,24 @@ npx skills add https://github.com/rtorcato/sound-ai
 
 Add `--skill <name>` to install one skill, for example `--skill audio-cleanup`. Model downloads happen on first use.
 
+## Optional: the `sound-ai` command
+
+One command that lists and runs every script, and checks your machine before a job. It only forwards to the scripts in `skills/`, with their own arguments. The skills never need it: every `SKILL.md` works from a copied folder with no CLI installed.
+
+```sh
+uv tool install git+https://github.com/rtorcato/sound-ai   # or: pipx install git+https://github.com/rtorcato/sound-ai
+sound-ai --help        # every subcommand, grouped by skill
+sound-ai doctor        # Python, ffmpeg, the whisper engine, the voice engines; prints a fix for each missing one
+sound-ai transcribe interview.m4a
+sound-ai clean loudness take.wav --out take-loud.wav
+sound-ai voice --text "Hello there." --out hello.wav
+sound-ai ui-sounds generate --out sounds/
+```
+
+`doctor` exits 1 when something required is missing (Python 3.10+, ffmpeg, the whisper engine `transcribe` uses by default on your machine). Optional engines (Kokoro, macOS `say`, piper, Parakeet) show as "not set up" and don't fail it.
+
+The command runs the scripts with its own Python, so a Python-package engine must be installed into it: for example `uv tool install --with faster-whisper git+https://github.com/rtorcato/sound-ai`. Kokoro can live in another environment; point `SOUND_AI_PYTHON` at it. From a checkout, `uv tool install .` does the same.
+
 ## Guides
 
 - [Clean up a podcast episode](https://docs.torcato.dev/sound-ai/docs/guides/podcast-episode)
