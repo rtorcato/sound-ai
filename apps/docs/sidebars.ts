@@ -11,7 +11,7 @@ const section = (label: string, items: string[]) => ({
 
 const sidebars: SidebarsConfig = {
 	docs: [
-		section('Get started', ['intro', 'getting-started']),
+		section('Get started', ['intro', 'getting-started', 'cli']),
 		section('Skills', [
 			'skills/transcribe',
 			'skills/voice',
