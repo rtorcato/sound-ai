@@ -56,6 +56,13 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: python -m pip install pytest
       - run: python -m pytest tests
+      # The optional sound-ai command installs and starts. doctor is not gated here:
+      # CI has no whisper engine, so it would exit 1 by design (its logic is unit-tested).
+      - name: CLI smoke test (sound-ai --help, doctor)
+        run: |
+          python -m pip install .
+          sound-ai --help
+          sound-ai doctor || test $? -eq 1
 
   # Single gate for branch protection: fails unless every job above passed.
   ci:

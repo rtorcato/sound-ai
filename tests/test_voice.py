@@ -216,3 +216,63 @@ def test_piper_lists_voices_and_flags_unknown_licence(stubs):
 def test_piper_needs_a_voice(stubs):
     p = cli(stubs, "--engine", "piper", "--text", "Hi", "--out", stubs["tmp"] / "p.wav")
     assert p.returncode == 1 and "piper needs a voice" in p.stderr
+
+
+# ---- compare and review (offline review.html) -------------------------------------------------
+
+def page_data(html_path):
+    import re
+    m = re.search(r"^const D = (.*);$", html_path.read_text(encoding="utf-8"), re.M)
+    return json.loads(m.group(1))
+
+
+def test_compare_writes_takes_manifest_and_page(stubs):
+    d = stubs["tmp"] / "run"
+    p = cli(stubs, "compare", "--text", "Your export is ready.", "--voices", "say:Albert,say:Amélie,say:Albert",
+            "--out-dir", d)
+    assert p.returncode == 0, p.stderr
+    res = json.loads(p.stdout)
+    assert res["synthetic"] is True
+    assert [v["f"] for v in res["voices"]] == ["say-Albert.wav", "say-Am_lie.wav"]  # the repeat is dropped
+    man = json.loads((d / "voices.json").read_text(encoding="utf-8"))
+    assert man["line"] == "Your export is ready."
+    assert man["voices"][0]["lang"] == "en-US"
+    data = page_data(d / "review.html")
+    assert data["kind"] == "voice" and data["line"] == "Your export is ready."
+    assert all(v["synthetic"] and v["licence"] for v in data["v"])
+    assert 0.2 < data["v"][0]["dur"] < 0.4 and len(data["v"][0]["wf"]) == 96
+
+
+def test_review_labels_unknown_files_and_escapes_the_line(stubs):
+    d = stubs["tmp"] / "run"
+    assert cli(stubs, "compare", "--text", "Hi.", "--voices", "say:Albert", "--out-dir", d).returncode == 0
+    man = json.loads((d / "voices.json").read_text(encoding="utf-8"))
+    man["line"] = "</script><script>alert(1)</script>"
+    (d / "voices.json").write_text(json.dumps(man), encoding="utf-8")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=220", "-t", "0.5",
+                    str(d / "take.mp3")], check=True)
+    p = cli(stubs, "review", d)
+    assert p.returncode == 0, p.stderr
+    html = (d / "review.html").read_text(encoding="utf-8")
+    assert html.count("</script>") == 1
+    data = page_data(d / "review.html")
+    assert data["line"] == man["line"]
+    extra = data["v"][1]
+    assert extra["f"] == "take.mp3" and extra["engine"] == "unknown" and extra["synthetic"] is True
+    assert extra["licence"].startswith("unknown")
+
+
+def test_review_errors_on_an_empty_folder(stubs):
+    (stubs["tmp"] / "empty").mkdir()
+    p = cli(stubs, "review", stubs["tmp"] / "empty")
+    assert p.returncode == 1 and "no .wav" in p.stderr
+
+
+def test_compare_rejects_bad_voice_pairs(stubs):
+    p = cli(stubs, "compare", "--text", "Hi.", "--voices", "cmd:x", "--out-dir", stubs["tmp"] / "r")
+    assert p.returncode == 1 and "ENGINE:VOICE" in p.stderr
+
+
+def test_compare_rejects_a_voice_that_looks_like_a_flag(stubs):
+    p = cli(stubs, "compare", "--text", "Hi.", "--voices", "say:-o", "--out-dir", stubs["tmp"] / "r")
+    assert p.returncode == 1 and "cannot start with" in p.stderr

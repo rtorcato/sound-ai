@@ -18,6 +18,9 @@ import sys
 import wave
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import review_page  # noqa: E402  (sits next to this script)
+
 RATE = 44100
 ATTACK_S = 0.003  # linear ramp in, so no sound starts with a click
 RELEASE_S = 0.008  # linear ramp out, so no sound ends with a click
@@ -200,6 +203,40 @@ def check(directory: Path) -> dict:
     return {"ok": not problems, "sounds": rows, "problems": problems}
 
 
+def review(directory: Path) -> dict:
+    """Page data for review.html: every sound in each DIR/<style>/ folder, measured."""
+    if not directory.is_dir():
+        raise SoundError(f"not a folder: {directory}")
+    styles = [st for st in STYLES if (directory / st).is_dir()]
+    styles += sorted(p.name for p in directory.iterdir() if p.is_dir() and p.name not in STYLES
+                     and any((p / f"{n}.{f}").is_file() for n in SOUNDS for f in FORMATS))
+    entries = []
+    for st in styles:
+        for name in SOUNDS:
+            fmts = {f: (directory / st / f"{name}.{f}").stat().st_size for f in FORMATS
+                    if (directory / st / f"{name}.{f}").is_file()}
+            if not fmts:
+                continue
+            src = directory / st / f"{name}.{'wav' if 'wav' in fmts else next(iter(fmts))}"
+            try:
+                m = review_page.measure(src)
+            except review_page.ReviewError as e:
+                raise SoundError(str(e)) from None
+            entries.append({"f": f"{st}/{name}", "sound": name, "style": st, "fmts": fmts, **m})
+    if not entries:
+        flat = any((directory / f"{n}.{f}").is_file() for n in SOUNDS for f in FORMATS)
+        hint = " (the sounds sit directly in it; generate each style into DIR/<style>/ instead)" if flat else ""
+        raise SoundError(f"no DIR/<style>/<sound> files in {directory}{hint}")
+    return review_page.page_data(
+        "ui-sounds", directory, entries,
+        styles=[st for st in styles if any(e["style"] == st for e in entries)],
+        sounds=[n for n in SOUNDS if any(e["sound"] == n for e in entries)],
+        formats=[f for f in FORMATS if any(f in e["fmts"] for e in entries)],
+        limits={"dur": MAX_DURATION_S, "peak": MAX_PEAK_DB, "bytes": MAX_BYTES},
+        peakDb=max(e["peak"] for e in entries),
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Procedural UI sounds: tap, toggle, success, error, notify.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -211,6 +248,9 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--peak-db", type=float, default=DEFAULT_PEAK_DB, help=f"peak level in dBFS, default {DEFAULT_PEAK_DB}")
     c = sub.add_parser("check", help="measure a generated folder against the duration, peak and size limits")
     c.add_argument("dir")
+    r = sub.add_parser("review", help="write DIR/review.html to compare the DIR/<style>/ sets by ear")
+    r.add_argument("dir")
+    r.add_argument("--open", action="store_true", help="open the page in the default browser")
     sub.add_parser("list", help="list the sounds and their duration limits")
     args = ap.parse_args(argv)
     try:
@@ -221,6 +261,12 @@ def main(argv: list[str] | None = None) -> int:
             names = [n for n in args.sounds.split(",") if n]
             res = generate(Path(args.out), names, [f for f in args.formats.split(",") if f], args.style, args.peak_db)
             print(json.dumps(res, indent=2))
+            return 0
+        if args.cmd == "review":
+            d = Path(args.dir)
+            data = review(d)
+            out = review_page.write(d, data, args.open)
+            print(json.dumps({"review": str(out), "sounds": len(data["v"]), "styles": data["styles"]}, indent=2))
             return 0
         rep = check(Path(args.dir))
         print(json.dumps(rep, indent=2))

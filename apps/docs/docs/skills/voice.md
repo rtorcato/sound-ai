@@ -89,6 +89,14 @@ Errors go to stderr with exit code 1, and a failed run leaves no output file.
 
 Piper voices live in `~/.cache/sound-ai/piper/` (or `PIPER_VOICES`), one `.onnx` per voice with its `.onnx.json` and `MODEL_CARD`.
 
+## Compare voices
+
+```sh
+python3 skills/voice/scripts/voice.py compare --text "Your export is ready." --voices say:Daniel,kokoro:af_heart --out-dir out/voice --open
+```
+
+`compare` speaks one line in each voice and writes an offline review page next to the takes. `review DIR` rebuilds it. See [Review page](../review.md#voice-compare-voices) for the output files and what the page does.
+
 ## For video-ai
 
 `voice` takes `--text-file` and `--out`, writes wav, aiff or mp3, and exits non-zero on failure, so it plugs into video-ai's `video-voice` engine slot with no change to video-ai:

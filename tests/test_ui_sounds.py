@@ -126,3 +126,41 @@ def test_peak_db_must_leave_headroom(tmp_path):
 
 def test_check_empty_dir(tmp_path):
     assert cli("check", tmp_path).returncode == 2
+
+
+# ---- review (offline review.html) -------------------------------------------------------------
+
+def page_data(html_path):
+    import re
+    m = re.search(r"^const D = (.*);$", html_path.read_text(encoding="utf-8"), re.M)
+    return json.loads(m.group(1))
+
+
+def test_review_builds_a_sound_by_style_grid(tmp_path):
+    for st in ("soft", "crisp"):
+        ui.generate(tmp_path / st, list(ui.SOUNDS), ["wav"], st, ui.DEFAULT_PEAK_DB)
+    p = cli("review", tmp_path)
+    assert p.returncode == 0, p.stderr
+    data = page_data(tmp_path / "review.html")
+    assert data["kind"] == "ui-sounds"
+    assert data["styles"] == ["soft", "crisp"] and data["sounds"] == list(ui.SOUNDS)
+    assert data["formats"] == ["wav"]
+    assert len(data["v"]) == 10
+    tap = data["v"][0]
+    assert tap["f"] == "soft/tap" and tap["fmts"]["wav"] > 0
+    assert tap["peak"] == pytest.approx(ui.DEFAULT_PEAK_DB, abs=0.2)
+    assert len(tap["wf"]) == 96 and max(tap["wf"]) == 1.0
+    assert "__DATA__" not in (tmp_path / "review.html").read_text(encoding="utf-8")
+
+
+@needs_ffmpeg
+def test_review_measures_ogg_when_there_is_no_wav(tmp_path):
+    ui.generate(tmp_path / "soft", ["tap"], ["ogg"], "soft", ui.DEFAULT_PEAK_DB)
+    assert cli("review", tmp_path).returncode == 0
+    data = page_data(tmp_path / "review.html")
+    assert data["formats"] == ["ogg"] and data["v"][0]["dur"] > 0.04
+
+
+def test_review_explains_a_flat_folder(wav_set):
+    p = cli("review", wav_set)
+    assert p.returncode == 2 and "DIR/<style>/" in p.stderr

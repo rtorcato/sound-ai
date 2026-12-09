@@ -1,4 +1,7 @@
 {
   "$schema": "https://biomejs.dev/schemas/latest/schema.json",
-  "extends": ["@rtorcato/repo-tooling/biome"]
+  "extends": ["@rtorcato/repo-tooling/biome"],
+  "files": {
+    "includes": ["!skills/*/assets/review.html", "!apps/docs/static/demo/**/review.html"]
+  }
 }

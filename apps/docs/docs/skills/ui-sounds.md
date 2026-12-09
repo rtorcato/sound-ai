@@ -7,7 +7,7 @@ title: ui-sounds
 
 Short interface sounds for apps: tap, toggle, success, error and notify. Built from tones and noise envelopes, so there is no model, no sample and no licence risk.
 
-**Stage:** v1 for the generator and CLI. The preview page is not built yet. **Runs on:** Python 3 (standard library only) and ffmpeg for OGG and MP3.
+**Stage:** v1, with an offline review page. **Runs on:** Python 3 (standard library only) and ffmpeg for OGG and MP3.
 
 ## Install
 
@@ -33,6 +33,7 @@ python3 $S check sounds/
 |---|---|
 | `generate --out DIR [--sounds a,b] [--formats wav,ogg,mp3] [--style soft\|crisp] [--peak-db -3]` | Writes `DIR/<sound>.<format>`, mono, 44.1 kHz, and prints the files and sizes as JSON |
 | `check DIR` | Measures each sound against the limits below and exits 1 on a problem |
+| `review DIR [--open]` | Writes `DIR/review.html` to compare the `DIR/<style>/` sets by ear |
 | `list` | The five sounds and their duration limits |
 
 The same options write the same samples every time.
@@ -66,6 +67,12 @@ Apple's Human Interface Guidelines and Material give principles, not numbers, fo
 
 The duration, peak and size limits on this page are this skill's own defaults, not figures from either guideline.
 
-## Next
+## Review page
 
-A preview page to listen to the set is planned as a separate change, after its design is signed off.
+To choose between styles by ear, put each style in its own folder under one run folder, then build the page:
+
+```sh
+python3 $S review out/sounds --open
+```
+
+See [Review page](../review.md#ui-sounds-compare-styles) for the folder layout and what the page does.

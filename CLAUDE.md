@@ -11,7 +11,7 @@ Agent skills for audio and sound work: cleanup, transcription, voice, UI sounds.
 
 ## Rules
 
-- Never commit model weights (`*.onnx`, `*.gguf`, `*.safetensors`, `*.bin`, `*.pt`), generated audio, keys or tokens
+- Never commit model weights (`*.onnx`, `*.gguf`, `*.safetensors`, `*.bin`, `*.pt`), generated audio, keys or tokens. The one exception is the review-page demo under `apps/docs/static/demo/` (generated ui-sounds tones, approved in rtorcato/sound-ai#31)
 - Local first. A hosted engine runs only when the user names it, with keys from the env or Keychain
 - Every default model must have permissive weights. Non-commercial or revenue-capped models are opt-in only, and the reply names the licence
 - Voice cloning only with the speaker's consent, never of a public figure, and the reply says the voice is synthetic

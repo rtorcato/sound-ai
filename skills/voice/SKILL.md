@@ -40,6 +40,18 @@ Piper voices are `.onnx` files under `~/.cache/sound-ai/piper/` (or `PIPER_VOICE
 | `--speed X` | 1.0 is normal |
 | `--list-voices` | JSON list for the chosen engine, with each voice's licence |
 
+## Compare voices
+
+`compare` speaks one line in several voices into a folder, then writes an offline review page next to the takes:
+
+```sh
+S=skills/voice/scripts/voice.py
+python3 $S compare --text "Your export is ready." --voices say:Daniel,say:Samantha,kokoro:af_heart --out-dir out/voice --open
+python3 $S review out/voice --open   # rebuild the page after adding or replacing takes
+```
+
+Each take is `DIR/<engine>-<voice>.wav`, and `DIR/voices.json` records the line, engine, voice and licence. `review.html` is one static file that works opened from disk, with no server or network; audio is linked by relative path, never embedded. Every row is tagged SYNTHETIC. You play each take, pick one voice, add notes, A/B two takes, and copy back one instruction that names the voice, its engine and licence, and says to label it as synthetic wherever it is published. Picks and notes stay in the browser's localStorage. Audio in the folder that `compare` did not write is listed with its licence as unknown.
+
 ## video-ai
 
 The `--text-file F --out PATH` contract fits video-ai's `video-voice` engine slot as it is:
@@ -57,4 +69,4 @@ video-ai owns beats, timing and the final mix. Don't run audio-cleanup's loudnes
 - The reply names the engine, the voice and its licence, and says the voice is synthetic
 - Local first. A hosted engine (ElevenLabs and so on) runs only through `cmd`, when the user names it, with the key from the env or Keychain
 - No voice cloning in this skill. Cloning needs the speaker's consent and is never of a public figure
-- Never commit model weights or generated audio
+- Never commit model weights or generated audio, and never commit a review folder
