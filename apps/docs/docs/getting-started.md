@@ -33,6 +33,8 @@ npx skills add rtorcato/sound-ai --skill audio-cleanup
 
 Each skill is a folder you can also copy on its own into your agent's skills directory.
 
+Want one command that lists the scripts and checks your setup? The [`sound-ai` command](./cli.md) is optional; the skills never need it.
+
 ## Check your setup
 
 ```sh
