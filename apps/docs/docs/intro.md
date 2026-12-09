@@ -25,6 +25,17 @@ To compare outputs by ear, open the [Review page](./review.md): one offline page
 
 Music, sound effects and stem separation are later. Most good weights for them are non-commercial or revenue-capped, so they wait until the licences are sorted.
 
+## The command line
+
+Want one command for it all? Install the optional `sound-ai` command, then check your machine:
+
+```sh
+uv tool install git+https://github.com/rtorcato/sound-ai
+sound-ai doctor
+```
+
+It maps one subcommand to each skill: `sound-ai voice`, `transcribe`, `clean`, `ui-sounds`, plus `doctor`. See [The `sound-ai` command](./cli.md) for every option. The skills work without it.
+
 ## Principles
 
 - **Local first.** Defaults are local models with permissive licences. A hosted engine runs only when you name it.

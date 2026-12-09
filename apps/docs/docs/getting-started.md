@@ -33,7 +33,23 @@ npx skills add rtorcato/sound-ai --skill audio-cleanup
 
 Each skill is a folder you can also copy on its own into your agent's skills directory.
 
-Want one command that lists the scripts and checks your setup? The [`sound-ai` command](./cli.md) is optional; the skills never need it.
+## Or use the command line
+
+The `sound-ai` command is optional. It lists and runs the skill scripts, and checks your setup before a job. Install it with [uv](https://docs.astral.sh/uv/) (or pipx; see the [CLI page](./cli.md)):
+
+```sh
+uv tool install git+https://github.com/rtorcato/sound-ai
+```
+
+Then run the setup check, which prints a `fix:` line under anything missing:
+
+```sh
+sound-ai doctor
+```
+
+Commands map one to one onto skills: `sound-ai voice`, `sound-ai transcribe`, `sound-ai clean` (audio-cleanup) and `sound-ai ui-sounds`. Run `sound-ai --help` to list them. The full reference is [The `sound-ai` command](./cli.md).
+
+The skills never need the command. Each runs from a copied folder without it.
 
 ## Check your setup
 
