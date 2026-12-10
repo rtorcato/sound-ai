@@ -41,6 +41,40 @@
 	gap: 12px;
 	margin-top: 28px;
 }
+
+/* "Or use the CLI" block (sound-ai#38) */
+.cli {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 12px;
+	width: 100%;
+	max-width: 560px;
+	margin: 20px auto 0;
+}
+.cliLabel {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	color: var(--jt-muted);
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.cliLabel::before,
+.cliLabel::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: var(--jt-border);
+}
+.cliNote {
+	margin: 0;
+	color: var(--jt-muted);
+	font-size: 0.85rem;
+	text-align: center;
+}
 .section {
 	max-width: 1080px;
 	margin: 0 auto;

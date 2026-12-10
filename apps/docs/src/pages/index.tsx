@@ -1,5 +1,6 @@
 import Link from '@docusaurus/Link'
 import useBaseUrl from '@docusaurus/useBaseUrl'
+import CommandBlock from '@rtorcato/shared-docs/components/CommandBlock'
 import Siblings from '@rtorcato/shared-docs/components/Siblings'
 import Layout from '@theme/Layout'
 import ThemedImage from '@theme/ThemedImage'
@@ -157,6 +158,21 @@ export default function Home(): ReactElement {
 						>
 							Browse skills
 						</Link>
+					</div>
+					<div className={styles.cli}>
+						<div className={styles.cliLabel}>
+							<span>or use the CLI</span>
+						</div>
+						<CommandBlock
+							commands={[
+								'uv tool install git+https://github.com/rtorcato/sound-ai',
+								'sound-ai doctor',
+							]}
+						/>
+						<p className={styles.cliNote}>
+							<code>doctor</code> checks Python, ffmpeg, the whisper engine and the voice engines.{' '}
+							<Link to="/docs/cli">CLI docs →</Link>
+						</p>
 					</div>
 					<p className={styles.note}>
 						Planned: no skill has shipped yet. Needs ffmpeg and Python 3. Model downloads will
