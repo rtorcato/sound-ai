@@ -164,7 +164,10 @@ export default function Home(): ReactElement {
 							<span>or use the CLI</span>
 						</div>
 						<CommandBlock
-							commands={['uv tool install git+https://github.com/rtorcato/sound-ai', 'sound-ai doctor']}
+							commands={[
+								'uv tool install git+https://github.com/rtorcato/sound-ai',
+								'sound-ai doctor',
+							]}
 						/>
 						<p className={styles.cliNote}>
 							<code>doctor</code> checks Python, ffmpeg, the whisper engine and the voice engines.{' '}
