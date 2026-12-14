@@ -47,6 +47,14 @@ npx skills add https://github.com/rtorcato/sound-ai
 
 Add `--skill <name>` to install one skill, for example `--skill audio-cleanup`. Model downloads happen on first use.
 
+From npm, to pin a version or vendor the skills into a project:
+
+```sh
+npm install --save-dev @rtorcato/sound-ai
+```
+
+The skills land in `node_modules/@rtorcato/sound-ai/skills/`, one folder per skill with its `SKILL.md` and `scripts/`.
+
 ## Optional: the `sound-ai` command
 
 One command that lists and runs every script, and checks your machine before a job. It only forwards to the scripts in `skills/`, with their own arguments. The skills never need it: every `SKILL.md` works from a copied folder with no CLI installed.

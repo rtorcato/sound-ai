@@ -3,7 +3,7 @@
   "version": 4,
   "record": {
     "config": {
-      "projectName": "sound-ai",
+      "projectName": "@rtorcato/sound-ai",
       "language": "js",
       "projectType": "library",
       "typescript": {
@@ -23,6 +23,7 @@
       "gitHooks": false,
       "commitLint": false,
       "semanticRelease": false,
+      "changesets": true,
       "securityAutomation": false,
       "bundler": "none"
     },
