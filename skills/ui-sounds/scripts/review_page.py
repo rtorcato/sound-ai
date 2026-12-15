@@ -9,7 +9,6 @@ embedded. Picks and notes live in the browser's localStorage.
 
 from __future__ import annotations
 
-import json
 import math
 import os
 import shutil
@@ -19,6 +18,9 @@ import time
 import wave
 import webbrowser
 from pathlib import Path
+
+# Vendored from py-common v0.1.0 (see scripts/check_vendored.py and the CI "test" job). Do not edit it.
+from _vendor.py_common.htmljson import script_json
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "review.html"
 PLACEHOLDER = "/*__DATA__*/null"
@@ -106,9 +108,9 @@ def render(data: dict) -> str:
     html = TEMPLATE.read_text(encoding="utf-8")
     if PLACEHOLDER not in html:
         raise ReviewError(f"{TEMPLATE} has no data placeholder")
-    # The data sits inside <script>: escape "<" so text such as a voice line can't close the tag.
-    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    blob = blob.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    # The data sits inside <script>: script_json escapes "<", ">", "&" and the JS line separators,
+    # so text such as a voice line can't close the tag or open a comment.
+    blob = script_json(data)
     return html.replace(PLACEHOLDER, blob, 1).replace("__KIND__", data["kind"], 1)
 
 
