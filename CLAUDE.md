@@ -8,6 +8,7 @@ Agent skills for audio and sound work: cleanup, transcription, voice, UI sounds.
 - `tests/`: pytest suites and `tests/fixtures/` (tiny audio generated with ffmpeg: sine, noise)
 - `apps/docs`: the Docusaurus docs site
 - `scripts/check-skills.mjs`: enforces the rules below (`pnpm check:skills`)
+- `scripts/check_vendored.py`: copied from py-common tag `v0.1.0`; CI runs it on each skill's `scripts/_vendor/py_common/` (the `htmljson.py` copies). To upgrade, copy the files from the new tag, change the pin in `ci.yml`, and keep the two skill copies identical
 
 ## Rules
 
