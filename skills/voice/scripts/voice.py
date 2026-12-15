@@ -29,6 +29,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import review_page  # noqa: E402  (sits next to this script)
+# Vendored from py-common v0.2.0 (see scripts/check_vendored.py and the CI "test" job). Do not edit it.
+from _vendor.py_common.dirs import cache_dir  # noqa: E402
 
 FORMATS = {".wav", ".aiff", ".aif", ".mp3"}
 ENGINES = ("auto", "kokoro", "say", "piper", "cmd")
@@ -108,10 +110,6 @@ def run(cmd: list[str], stdin: str | None = None) -> subprocess.CompletedProcess
     return proc
 
 
-def cache_dir() -> Path:
-    return Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "sound-ai"
-
-
 # ---- kokoro ------------------------------------------------------------------------------------
 
 def kokoro_python() -> str:
@@ -126,7 +124,7 @@ def has_module(python: str, module: str) -> bool:
 
 
 def onnx_files() -> tuple[Path, Path]:
-    d = cache_dir() / "models" / "kokoro"
+    d = cache_dir("sound-ai") / "models" / "kokoro"
     model = Path(os.environ.get("KOKORO_ONNX_MODEL", d / "kokoro-v1.0.onnx"))
     voices = Path(os.environ.get("KOKORO_ONNX_VOICES", d / "voices-v1.0.bin"))
     return model, voices
@@ -203,7 +201,7 @@ def say_voices() -> list[dict]:
 # ---- piper (subprocess only: GPL-3.0) ----------------------------------------------------------
 
 def piper_dir() -> Path:
-    return Path(os.environ.get("PIPER_VOICES", cache_dir() / "piper"))
+    return Path(os.environ.get("PIPER_VOICES", cache_dir("sound-ai") / "piper"))
 
 
 def piper_licence(model: Path) -> str:

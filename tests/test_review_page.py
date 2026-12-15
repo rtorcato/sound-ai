@@ -39,11 +39,18 @@ def test_notes_collapse_newlines():
     assert "store.notes[v.f].trim()" not in html  # every note goes through oneLine()
 
 
-def test_vendor_dir_holds_only_htmljson():
-    # check_vendored.py flags any other .py file in the directory as UNLISTED.
-    for skill in ("ui-sounds", "voice"):
+def test_vendor_dirs_hold_only_what_ci_checks():
+    # check_vendored.py flags any other .py file in the directory as UNLISTED, so this list
+    # must match the files each skill's CI step names.
+    expected = {
+        "ui-sounds": ["htmljson.py"],
+        "voice": ["dirs.py", "htmljson.py"],
+        "audio-cleanup": ["dirs.py"],
+        "transcribe": ["dirs.py"],
+    }
+    for skill, names in expected.items():
         found = sorted(p.name for p in (SKILLS / skill / "scripts" / "_vendor" / "py_common").rglob("*.py"))
-        assert found == ["htmljson.py"], f"{skill}: {found}"
+        assert found == names, f"{skill}: {found}"
 
 
 def test_review_page_has_no_hand_written_escaping():

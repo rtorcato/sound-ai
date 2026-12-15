@@ -18,11 +18,17 @@ import sys
 import tempfile
 from pathlib import Path
 
-CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "sound-ai" / "models"
-DEFAULT_WHISPER_CPP_MODEL = CACHE / "ggml-large-v3-turbo.bin"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Vendored from py-common v0.2.0 (see scripts/check_vendored.py and the CI "test" job). Do not edit it.
+from _vendor.py_common.dirs import cache_dir  # noqa: E402
+
 DEFAULT_FASTER_WHISPER_MODEL = "small"
 PARAKEET_CREDIT = "Transcribed with NVIDIA Parakeet (CC-BY-4.0), via parakeet-mlx."
 FORMATS = ("txt", "md", "srt", "vtt", "json")
+
+
+def default_whisper_cpp_model() -> Path:
+    return cache_dir("sound-ai") / "models" / "ggml-large-v3-turbo.bin"
 
 
 class TranscribeError(Exception):
@@ -68,7 +74,7 @@ def engine_whisper_cpp(wav: Path, model: str | None, language: str | None, workd
     exe = shutil.which("whisper-cli") or shutil.which("whisper-cpp")
     if not exe:
         raise TranscribeError("whisper.cpp not found. Install it: brew install whisper-cpp")
-    m = model or os.environ.get("WHISPER_MODEL") or str(DEFAULT_WHISPER_CPP_MODEL)
+    m = model or os.environ.get("WHISPER_MODEL") or str(default_whisper_cpp_model())
     if not Path(m).is_file():
         raise TranscribeError(f"model not found: {m}. See skills/transcribe/MODELS.md to fetch one")
     cmd = [exe, "-m", m, "-f", str(wav), "-oj", "-of", str(workdir / "wcpp")]
