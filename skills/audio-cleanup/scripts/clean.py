@@ -17,6 +17,10 @@ import sys
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Vendored from py-common v0.2.0 (see scripts/check_vendored.py and the CI "test" job). Do not edit it.
+from _vendor.py_common.dirs import cache_dir  # noqa: E402
+
 PRESETS = {"web": -14.0, "podcast": -16.0}
 TRUE_PEAK = -1.0
 LRA = 11.0
@@ -157,7 +161,7 @@ def rnnoise_model(path: str | None) -> str:
         if not Path(path).is_file():
             raise CleanError(f"model not found: {path}")
         return path
-    cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "sound-ai" / "bd.rnnn"
+    cache = cache_dir("sound-ai") / "bd.rnnn"
     if cache.is_file() and sha256(cache) != RNNOISE_SHA256:
         cache.unlink()  # corrupt or truncated earlier download
     if not cache.is_file():
