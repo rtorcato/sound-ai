@@ -7,10 +7,6 @@ title: Narrating a video-ai video
 
 [video-ai](https://github.com/rtorcato/video-ai) narrates a video with its `video-voice` skill, which has an engine slot. sound-ai's `voice` is meant to plug into it with no change to video-ai.
 
-:::caution Planned
-No sound-ai skill has shipped yet. This page describes the planned behaviour, taken from the [scope spike](https://github.com/rtorcato/sound-ai/issues/6). Nothing here has been run or benchmarked.
-:::
-
 **Skills used:** [`voice`](../skills/voice.md), [`transcribe`](../skills/transcribe.md)
 
 ## 1. Write the beats
@@ -26,14 +22,14 @@ python3 voice.py narrate beats.json voice/ \
 
 ## 3. Retime from a recorded take (optional)
 
-`transcribe` writes whisper.cpp-compatible JSON, which `video-voice retime` reads:
+Run [`transcribe`](../skills/transcribe.md) on the take to get a JSON transcript with word timings:
 
 ```sh
-python3 voice.py retime beats.json --take take.wav --transcript "$(sound-transcribe take.wav --format whisper-json)"
+python3 skills/transcribe/scripts/transcribe.py take.wav --formats json
 ```
+
+Then pass that file to `video-voice retime` in video-ai. See the video-ai docs for its arguments.
 
 ## 4. Mix
 
 video-ai mixes and masters the muxed video, because loudness must be set after muxing.
-
-Step 2 uses the shipped [`voice`](../skills/voice.md) script. The `sound-transcribe` command in step 3 is a planned name and may change when `transcribe` ships.

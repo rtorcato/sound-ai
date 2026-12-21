@@ -7,10 +7,6 @@ title: Voice notes to Markdown
 
 Drop a voice memo in, get clean notes with timestamps out. Everything runs on your machine and nothing is uploaded.
 
-:::caution Planned
-No sound-ai skill has shipped yet. This page describes the planned behaviour, taken from the [scope spike](https://github.com/rtorcato/sound-ai/issues/6). Nothing here has been run or benchmarked.
-:::
-
 **Skills used:** [`audio-cleanup`](../skills/audio-cleanup.md), [`transcribe`](../skills/transcribe.md)
 
 ## 1. Get the file
