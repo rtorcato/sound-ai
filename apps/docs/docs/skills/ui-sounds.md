@@ -7,7 +7,7 @@ title: ui-sounds
 
 Short interface sounds for apps: tap, toggle, success, error and notify. Built from tones and noise envelopes, so there is no model, no sample and no licence risk.
 
-**Stage:** v1, with an offline review page. **Runs on:** Python 3 (standard library only) and ffmpeg for OGG and MP3.
+**Stage:** v1, with an offline review page. **Runs on:** Python 3.10+ (standard library only) and ffmpeg for OGG and MP3.
 
 ## Install
 

@@ -37,7 +37,7 @@ Hosted engines run only through `cmd`, only when you name one, with keys from th
 
 ## Set up Kokoro
 
-`voice.py` itself needs only Python 3 and ffmpeg. Kokoro runs in whichever Python has it installed: set `SOUND_AI_PYTHON` to that interpreter if it lives in its own venv.
+`voice.py` itself needs only Python 3.10+ and ffmpeg. Kokoro runs in whichever Python has it installed: set `SOUND_AI_PYTHON` to that interpreter if it lives in its own venv.
 
 **Apple silicon (mlx-audio):**
 

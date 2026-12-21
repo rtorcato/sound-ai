@@ -5,7 +5,7 @@ description: Generate short interface sounds (tap, toggle, success, error, notif
 
 # ui-sounds
 
-Runs `scripts/ui_sounds.py` (Python 3 standard library, plus ffmpeg for OGG and MP3). Every sound is built from sine tones and a short noise burst under an envelope, so there is no model, no sample and no licence risk. Output is deterministic: the same options write the same samples.
+Runs `scripts/ui_sounds.py` (Python 3.10+ standard library, plus ffmpeg for OGG and MP3). Every sound is built from sine tones and a short noise burst under an envelope, so there is no model, no sample and no licence risk. Output is deterministic: the same options write the same samples.
 
 ```sh
 S=skills/ui-sounds/scripts/ui_sounds.py

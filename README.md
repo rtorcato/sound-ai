@@ -30,7 +30,7 @@ Music, sound effects and stem separation are later. Most good weights for them a
 
 ## Install
 
-Needs [ffmpeg](https://ffmpeg.org/) and Python 3.
+Needs [ffmpeg](https://ffmpeg.org/) and Python 3.10 or newer (the Python that ships with macOS is 3.9 and is too old).
 
 As a Claude Code plugin:
 

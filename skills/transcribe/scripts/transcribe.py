@@ -18,6 +18,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+if sys.version_info < (3, 10):
+    sys.exit(f"{Path(__file__).name}: needs Python 3.10 or newer, found {sys.version_info.major}.{sys.version_info.minor}. Install a newer python3 (for example with brew install python) and run it again.")
+
 CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "sound-ai" / "models"
 DEFAULT_WHISPER_CPP_MODEL = CACHE / "ggml-large-v3-turbo.bin"
 DEFAULT_FASTER_WHISPER_MODEL = "small"

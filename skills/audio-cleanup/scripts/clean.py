@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""audio-cleanup: measure, loudness, denoise, trim, fade, convert. Python 3 + ffmpeg, stdlib only.
+"""audio-cleanup: measure, loudness, denoise, trim, fade, convert. Python 3.10+ and ffmpeg, stdlib only.
 
 The input file is never overwritten. Every subcommand writes to --out.
 """
@@ -16,6 +16,9 @@ import subprocess
 import sys
 import urllib.request
 from pathlib import Path
+
+if sys.version_info < (3, 10):
+    sys.exit(f"{Path(__file__).name}: needs Python 3.10 or newer, found {sys.version_info.major}.{sys.version_info.minor}. Install a newer python3 (for example with brew install python) and run it again.")
 
 PRESETS = {"web": -14.0, "podcast": -16.0}
 TRUE_PEAK = -1.0

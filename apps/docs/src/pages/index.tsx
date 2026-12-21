@@ -175,7 +175,7 @@ export default function Home(): ReactElement {
 						</p>
 					</div>
 					<p className={styles.note}>
-						Planned: no skill has shipped yet. Needs ffmpeg and Python 3. Model downloads will
+						Planned: no skill has shipped yet. Needs ffmpeg and Python 3.10+. Model downloads will
 						happen on first use.
 					</p>
 				</div>

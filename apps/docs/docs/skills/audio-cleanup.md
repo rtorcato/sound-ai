@@ -44,7 +44,7 @@ See [Loudness targets](../loudness-targets.md).
 
 ## Run it yourself
 
-`scripts/clean.py` needs Python 3 and ffmpeg, nothing else.
+`scripts/clean.py` needs Python 3.10+ and ffmpeg, nothing else.
 
 ```sh
 python3 skills/audio-cleanup/scripts/clean.py measure in.wav

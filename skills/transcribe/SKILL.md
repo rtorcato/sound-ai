@@ -5,7 +5,7 @@ description: Transcribe audio or video to text with timestamps, locally. Writes 
 
 # transcribe
 
-Runs `scripts/transcribe.py` (Python 3 and ffmpeg). Video input has its audio extracted first. Nothing is uploaded.
+Runs `scripts/transcribe.py` (Python 3.10+ and ffmpeg). Video input has its audio extracted first. Nothing is uploaded.
 
 ```sh
 python3 skills/transcribe/scripts/transcribe.py talk.m4a
