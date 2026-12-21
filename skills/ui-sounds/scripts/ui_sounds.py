@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ui-sounds: procedural interface sounds (tap, toggle, success, error, notify).
 
-Python 3 standard library only. ffmpeg is used to encode OGG and MP3. No model, no samples:
+Python 3.10+ standard library only. ffmpeg is used to encode OGG and MP3. No model, no samples:
 every sound is built from sine tones and a short noise burst under an envelope.
 """
 
@@ -17,6 +17,9 @@ import subprocess
 import sys
 import wave
 from pathlib import Path
+
+if sys.version_info < (3, 10):
+    sys.exit(f"{Path(__file__).name}: needs Python 3.10 or newer, found {sys.version_info.major}.{sys.version_info.minor}. Install a newer python3 (for example with brew install python) and run it again.")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import review_page  # noqa: E402  (sits next to this script)

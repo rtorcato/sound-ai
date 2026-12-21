@@ -5,7 +5,7 @@ description: Clean up a rough audio recording for publishing. Measure loudness, 
 
 # audio-cleanup
 
-Runs `scripts/clean.py` (Python 3 and ffmpeg, no pip packages). The original is never overwritten: `--out` must be a different file.
+Runs `scripts/clean.py` (Python 3.10+ and ffmpeg, no pip packages). The original is never overwritten: `--out` must be a different file.
 
 ## Chain
 
