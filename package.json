@@ -6,6 +6,7 @@
   "files": [
     "skills/*/*.md",
     "skills/*/scripts/**",
+    "skills/*/assets/**",
     "!**/__pycache__",
     "README.md",
     "LICENSE"
