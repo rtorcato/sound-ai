@@ -24,3 +24,14 @@ overrides:
   'tinypool@<2.1.2': '>=2.1.2'
   'http-cache-semantics@<4.2.1': '>=4.2.1'
   'source-map-js@<1.2.2': '>=1.2.2'
+  # Dependabot alerts in the docs site's build tooling (#54). The parents (cheerio,
+  # css-select, renderkid, sockjs) have no release on a patched line that drops in.
+  # domutils 4 no longer re-exports the domhandler guards that cheerio-select and
+  # css-select call, so it is pinned and patched; bumping it means redoing the patch.
+  'parse5@<8.1.1': '^8.1.1'
+  'domutils@<4.1.0': '4.1.2'
+  'css-what@<8.1.0': '^8.1.0'
+  'websocket-driver@<0.8.3': '^0.8.3'
+
+patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
