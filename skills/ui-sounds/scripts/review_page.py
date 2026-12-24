@@ -19,7 +19,7 @@ import wave
 import webbrowser
 from pathlib import Path
 
-# Vendored from py-common v0.1.0 (see scripts/check_vendored.py and the CI "test" job). Do not edit it.
+# Vendored from py-common v0.2.0 (see scripts/check_vendored.py and the CI "test" job). Do not edit it.
 from _vendor.py_common.htmljson import script_json
 
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "review.html"

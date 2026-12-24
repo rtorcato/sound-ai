@@ -40,7 +40,7 @@ def whisper_cpp_status(t):
     exe = shutil.which("whisper-cli") or shutil.which("whisper-cpp")
     if not exe:
         return False, "whisper.cpp not on PATH", "brew install whisper-cpp"
-    model = Path(os.environ.get("WHISPER_MODEL") or t.DEFAULT_WHISPER_CPP_MODEL)
+    model = Path(os.environ.get("WHISPER_MODEL") or t.default_whisper_cpp_model())
     if not model.is_file():
         return False, f"whisper.cpp at {exe}, but no model at {model}", "fetch a model: see skills/transcribe/MODELS.md"
     return True, f"whisper.cpp at {exe}, model {model}", ""
