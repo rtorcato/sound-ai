@@ -12,10 +12,6 @@ Loudness is measured in LUFS (integrated) with a true-peak ceiling in dBTP. `aud
 | Podcasts | -16 LUFS | -1 dBTP |
 | Web and video | -14 LUFS | -1 dBTP |
 
-:::caution Planned
-No sound-ai skill has shipped yet. This page describes the planned behaviour, taken from the [scope spike](https://github.com/rtorcato/sound-ai/issues/6). Nothing here has been run or benchmarked.
-:::
-
 ## Why two passes
 
 The first pass measures the file. The second applies a linear gain from those numbers, which keeps the dynamics instead of squashing them.

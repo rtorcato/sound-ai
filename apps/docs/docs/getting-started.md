@@ -5,10 +5,6 @@ title: Install
 
 # Install
 
-:::caution Planned
-No sound-ai skill has shipped yet. This page describes the planned behaviour, taken from the [scope spike](https://github.com/rtorcato/sound-ai/issues/6). Nothing here has been run or benchmarked.
-:::
-
 ## What you need
 
 - [ffmpeg](https://ffmpeg.org/) on your `PATH`

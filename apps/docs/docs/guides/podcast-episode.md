@@ -7,10 +7,6 @@ title: Cleaning up a podcast episode
 
 Two people, two mics, two rooms. By the end you have one mastered episode at -16 LUFS and a transcript.
 
-:::caution Planned
-No sound-ai skill has shipped yet. This page describes the planned behaviour, taken from the [scope spike](https://github.com/rtorcato/sound-ai/issues/6). Nothing here has been run or benchmarked.
-:::
-
 **Skills used:** [`audio-cleanup`](../skills/audio-cleanup.md), [`transcribe`](../skills/transcribe.md)
 
 ## 1. Gather the takes
