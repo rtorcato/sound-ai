@@ -18,6 +18,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+if sys.version_info < (3, 10):
+    sys.exit(f"{Path(__file__).name}: needs Python 3.10 or newer, found {sys.version_info.major}.{sys.version_info.minor}. Install a newer python3 (for example with brew install python) and run it again.")
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 # Vendored from py-common v0.2.0 (see scripts/check_vendored.py and the CI "test" job). Do not edit it.
 from _vendor.py_common.dirs import cache_dir  # noqa: E402

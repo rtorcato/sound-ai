@@ -12,7 +12,7 @@ No sound-ai skill has shipped yet. This page describes the planned behaviour, ta
 ## What you need
 
 - [ffmpeg](https://ffmpeg.org/) on your `PATH`
-- Python 3
+- Python 3.10 or newer (the Python that ships with macOS is 3.9, too old)
 - An agent that reads `SKILL.md` skills, such as Claude Code
 
 Model downloads happen on first use, never in CI.

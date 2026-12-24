@@ -5,7 +5,7 @@ description: Turn text or a script file into speech with a local voice. Kokoro-8
 
 # voice
 
-Runs `scripts/voice.py` (Python 3 and ffmpeg; the script itself needs no pip packages). Every voice is synthetic, and the reply must say so.
+Runs `scripts/voice.py` (Python 3.10+ and ffmpeg; the script itself needs no pip packages). Every voice is synthetic, and the reply must say so.
 
 ```sh
 S=skills/voice/scripts/voice.py

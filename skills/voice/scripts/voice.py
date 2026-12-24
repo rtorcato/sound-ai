@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""voice: text or a script file to speech. Python 3 + ffmpeg, stdlib only.
+"""voice: text or a script file to speech. Python 3.10+ and ffmpeg, stdlib only.
 
 Engines:
   kokoro  Kokoro-82M (Apache-2.0). mlx-audio on Apple silicon, kokoro-onnx on CPU. The default.
@@ -26,6 +26,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+if sys.version_info < (3, 10):
+    sys.exit(f"{Path(__file__).name}: needs Python 3.10 or newer, found {sys.version_info.major}.{sys.version_info.minor}. Install a newer python3 (for example with brew install python) and run it again.")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import review_page  # noqa: E402  (sits next to this script)
