@@ -13,8 +13,6 @@ Voices, transcripts and clean audio, produced by your agent. Agent skills for au
 
 **Docs: https://docs.torcato.dev/sound-ai/**
 
-> **Planned.** No skill has shipped yet. Everything below describes planned behaviour from the [scope spike](https://github.com/rtorcato/sound-ai/issues/6), and nothing has been run or benchmarked. Each row flips to *shipped* when its code lands.
-
 Sibling repos: [design-ai](https://github.com/rtorcato/design-ai), [video-ai](https://github.com/rtorcato/video-ai) and [print3d-ai](https://github.com/rtorcato/print3d-ai).
 
 ## Skills
@@ -24,7 +22,7 @@ Sibling repos: [design-ai](https://github.com/rtorcato/design-ai), [video-ai](ht
 | [`transcribe`](https://docs.torcato.dev/sound-ai/docs/skills/transcribe) | Audio or video to text, SRT, VTT and segment-timed JSON | whisper.cpp (Mac), faster-whisper (CPU) | v1 |
 | [`voice`](https://docs.torcato.dev/sound-ai/docs/skills/voice) | Text or a script file to speech | Kokoro-82M, macOS `say`, Piper (subprocess) | v1 |
 | [`audio-cleanup`](https://docs.torcato.dev/sound-ai/docs/skills/audio-cleanup) | Denoise, loudness, trim silence, convert, measure | ffmpeg, RNNoise | v1 |
-| [`ui-sounds`](https://docs.torcato.dev/sound-ai/docs/skills/ui-sounds) | Interface sounds built from tones, no model | procedural | v1 (preview page planned) |
+| [`ui-sounds`](https://docs.torcato.dev/sound-ai/docs/skills/ui-sounds) | Interface sounds built from tones, no model | procedural | v1, with an offline review page |
 
 Music, sound effects and stem separation are later. Most good weights for them are non-commercial or revenue-capped.
 

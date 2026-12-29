@@ -8,17 +8,13 @@ title: Introduction
 
 Voices, transcripts and clean audio, produced by your agent. sound-ai is a set of agent skills for audio work. It is built for Claude and meant to work with any agent that reads `SKILL.md` skills.
 
-:::caution Planned
-No sound-ai skill has shipped yet. This page describes the planned behaviour, taken from the [scope spike](https://github.com/rtorcato/sound-ai/issues/6). Nothing here has been run or benchmarked.
-:::
-
 ## Skills
 
 | Skill | What it does | Stage |
 |---|---|---|
-| [`transcribe`](./skills/transcribe.md) | Audio or video to text, SRT, VTT and word-timed JSON | v1, planned |
-| [`voice`](./skills/voice.md) | Text or a script file to speech, through one CLI over several engines | v1, planned |
-| [`audio-cleanup`](./skills/audio-cleanup.md) | Denoise, loudness, trim silence, convert, measure | v1, planned |
+| [`transcribe`](./skills/transcribe.md) | Audio or video to text, SRT, VTT and word-timed JSON | v1 |
+| [`voice`](./skills/voice.md) | Text or a script file to speech, through one CLI over several engines | v1 |
+| [`audio-cleanup`](./skills/audio-cleanup.md) | Denoise, loudness, trim silence, convert, measure | v1 |
 | [`ui-sounds`](./skills/ui-sounds.md) | Short interface sounds built from tones, no model | v1, with an offline review page |
 
 To compare outputs by ear, open the [Review page](./review.md): one offline page for `ui-sounds` styles and `voice` takes, with picks you copy back to your agent.
