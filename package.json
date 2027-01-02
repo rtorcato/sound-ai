@@ -1,6 +1,6 @@
 {
   "name": "@rtorcato/sound-ai",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Agent skills for audio and sound work.",
   "type": "module",
   "files": [
